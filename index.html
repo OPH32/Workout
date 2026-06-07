@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,12 +120,22 @@ textarea.metric-input{resize:vertical;min-height:70px;}
 .gate-text{font-size:13px;color:var(--text);line-height:1.4;}
 .gate-sub{font-size:11px;color:var(--text2);margin-top:2px;}
 ::-webkit-scrollbar{width:0;}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.modal-sheet{background:var(--bg2);border-radius:20px 20px 0 0;padding:20px 16px 40px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px;}
+.modal-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--text2);margin-bottom:20px;}
+.edit-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.edit-label{font-size:12px;color:var(--text2);font-weight:500;}
+.edit-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--text);font-family:'DM Sans',sans-serif;width:100%;outline:none;-webkit-appearance:none;}
+.edit-input:focus{border-color:var(--accent);}
+textarea.edit-input{resize:vertical;min-height:70px;}
 </style>
 </head>
 <body>
 <div id="app">
 <div id="content">
- 
+
 <div id="home" class="screen active">
   <div style="margin-bottom:20px">
     <div class="page-title" id="greeting">Good morning</div>
@@ -145,7 +154,7 @@ textarea.metric-input{resize:vertical;min-height:70px;}
     <div style="display:flex;gap:8px;margin-top:10px" id="mob-status"></div>
   </div>
 </div>
- 
+
 <div id="session" class="screen">
   <div id="sel-view">
     <div class="page-title">Session</div>
@@ -209,7 +218,7 @@ textarea.metric-input{resize:vertical;min-height:70px;}
     <div id="ex-list"></div>
   </div>
 </div>
- 
+
 <div id="mobility" class="screen">
   <div class="page-title">Daily mobility</div>
   <div class="page-sub">10 min morning · 10 min evening</div>
@@ -228,14 +237,14 @@ textarea.metric-input{resize:vertical;min-height:70px;}
     <button class="btn primary full" onclick="logMob('evening')" style="margin-top:8px">Mark evening done</button>
   </div>
 </div>
- 
+
 <div id="weekly" class="screen">
   <div class="page-title">Weekly check-in</div>
   <div class="page-sub" id="wc-sub">Test your mobility and strength</div>
   <div class="progress-bar-wrap"><div class="progress-bar-fill" id="wc-progress" style="width:0%"></div></div>
   <div id="wc-content"></div>
 </div>
- 
+
 <div id="progress" class="screen">
   <div class="page-title">Progress</div>
   <div class="page-sub">Your numbers over time</div>
@@ -249,7 +258,21 @@ textarea.metric-input{resize:vertical;min-height:70px;}
   <div class="sl">Check-in history</div>
   <div id="history"></div>
 </div>
- 
+
+<!-- Edit modal -->
+<div id="edit-modal" class="modal-overlay" style="display:none" onclick="closeEditModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Edit check-in</div>
+    <div class="modal-sub" id="edit-modal-date"></div>
+    <div id="edit-fields"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn danger" onclick="deleteEntry()">Delete</button>
+      <button class="btn ghost" onclick="closeEditModal()">Cancel</button>
+      <button class="btn primary" style="flex:1" onclick="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
 </div>
 <nav id="bottom-nav">
   <button class="nav-btn active" onclick="goScreen('home',this)"><span class="nav-icon">⌂</span>Home</button>
@@ -259,7 +282,7 @@ textarea.metric-input{resize:vertical;min-height:70px;}
   <button class="nav-btn" onclick="goScreen('progress',this);renderProg()"><span class="nav-icon">↑</span>Progress</button>
 </nav>
 </div>
- 
+
 <script>
 // ── AUDIO ─────────────────────────────────────────────────────────────────
 let audioCtx=null;
@@ -281,7 +304,7 @@ function alarmWarning(){beep(660,0.1,0.2);}
 function unlockAudio(){try{getAudioCtx().resume();}catch(e){}}
 document.addEventListener('touchstart',unlockAudio,{once:true});
 document.addEventListener('click',unlockAudio,{once:true});
- 
+
 // ── DATA ─────────────────────────────────────────────────────────────────
 const SESSION_ORDER=[
   {block:1,id:'b1a',name:'Session 1A — Lower body + core',sub:'Hip mobility · glutes · hamstrings · ankle · tendon prep'},
@@ -293,7 +316,7 @@ const SESSION_ORDER=[
   {block:3,id:'b3b',name:'Session B — Upper power + pull',sub:'Upper power · rotational · maintenance'},
   {block:3,id:'b3c',name:'Session C — Agility + change of direction',sub:'Lateral power · COD · reactive sprint · carry'},
 ];
- 
+
 // score types: 'weight_reps' | 'reps' | 'time' | 'distance' | 'none'
 const DB={
   b1a:{name:'Session 1A — Lower body + core',sub:'Hip mobility · glutes · hamstrings · ankle · tendon prep',badge:'badge-green',parts:[
@@ -418,7 +441,7 @@ const DB={
     ]}
   ]},
 };
- 
+
 const BLOCK_GATES={
   1:{
     title:'Gate to Block 2',
@@ -444,7 +467,7 @@ const BLOCK_GATES={
     ]
   }
 };
- 
+
 const MOBILITY={
   morning:[
     {n:'Hip CARs — left priority',d:'5–6 slow full circles each direction, each side',c:'Most important 3 min of your day. Left hip gets one extra round. Slow = effective.',v:'hip CARs morning routine'},
@@ -468,7 +491,7 @@ const MOBILITY={
     {n:'Diaphragmatic breathing',d:'5 breaths · 4 sec in · 6 sec out',c:'Nose in, belly out. Activates recovery. End every evening session with this.',v:'diaphragmatic breathing recovery'},
   ]
 };
- 
+
 const WEEKLY_CHECKS=[
   {id:'ktw',title:'Knee-to-wall test',inst:'Foot 8cm from wall. Drive knee over pinky toe without heel lifting. Measure each side.',fields:[{label:'Left (cm)',key:'ktwL',ph:'8'},{label:'Right (cm)',key:'ktwR',ph:'9'}],v:'knee to wall ankle test'},
   {id:'9090',title:'90/90 hip test',inst:'Sit in 90/90. Rate how close your back knee gets to the floor — 1 (far) to 5 (floor easily).',fields:[{label:'Left IR (1–5)',key:'hip90L',ph:'3'},{label:'Right IR (1–5)',key:'hip90R',ph:'4'}],v:'90 90 hip mobility test'},
@@ -480,7 +503,7 @@ const WEEKLY_CHECKS=[
   {id:'bj',title:'Broad jump',inst:'Jump forward as far as possible. Hold landing 2 sec. Measure take-off to heels.',fields:[{label:'Distance (cm)',key:'broadJump',ph:'180'}],v:'broad jump test'},
   {id:'notes',title:'How do you feel?',inst:'Rate this week and note what\'s improving, what\'s tight, what needs attention.',fields:[{label:'Rating (1–10)',key:'rating',ph:'7'},{label:'Notes',key:'notes',ph:'e.g. left hip more open, shoulders good...',ta:true}],v:null},
 ];
- 
+
 // ── STATE ─────────────────────────────────────────────────────────────────
 let S={
   block:1,selSess:null,activeSess:null,exIdx:0,
@@ -492,7 +515,7 @@ let S={
   wcStep:0,wcData:{}
 };
 let vidQuery='';
- 
+
 function save(){
   try{localStorage.setItem('beast_v4',JSON.stringify({
     block:S.block,metrics:S.metrics,mobLog:S.mobLog,sessLog:S.sessLog,exerciseHistory:S.exerciseHistory
@@ -506,7 +529,7 @@ function load(){
   }catch(e){}
   renderHome();renderSessCards();renderMobility();
 }
- 
+
 function goScreen(id,btn){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -514,7 +537,7 @@ function goScreen(id,btn){
   if(btn)btn.classList.add('active');
   document.getElementById('content').scrollTop=0;
 }
- 
+
 // ── HOME ─────────────────────────────────────────────────────────────────
 function renderHome(){
   const h=new Date().getHours();
@@ -529,7 +552,7 @@ function renderHome(){
     <div class="stat-card"><div class="stat-label">Mobility today</div><div class="stat-val">${(ml.morning?1:0)+(ml.evening?1:0)}/2</div></div>
     <div class="stat-card"><div class="stat-label">Block ${S.block} sessions</div><div class="stat-val">${blockSessCount}</div></div>
     <div class="stat-card"><div class="stat-label">Check-ins</div><div class="stat-val">${S.metrics.length}</div></div>`;
- 
+
   const next=getNextSession();
   document.getElementById('next-sess-wrap').innerHTML=`
     <div class="next-sess-card">
@@ -538,7 +561,7 @@ function renderHome(){
       <div style="font-size:12px;color:var(--text2);margin-bottom:12px">${next.sub}</div>
       <button class="btn primary" onclick="launchSessionById('${next.id}',${next.block})">Start now</button>
     </div>`;
- 
+
   // Block progress + gate check
   if(S.block<3){
     const gate=BLOCK_GATES[S.block];
@@ -552,7 +575,7 @@ function renderHome(){
     const needed=gate.sessionsNeeded;
     const blockSess=S.sessLog.filter(s=>{const so=SESSION_ORDER.find(o=>o.id===s.sessionId);return so&&so.block===S.block;}).length;
     const pct=Math.min(100,Math.round((blockSess/needed)*100));
- 
+
     document.getElementById('block-progress-wrap').innerHTML=`
       <div class="block-progress-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -569,7 +592,7 @@ function renderHome(){
   }else{
     document.getElementById('block-progress-wrap').innerHTML=`<div class="card" style="margin-bottom:10px"><div class="card-title">Block 3 — ongoing</div><div class="card-sub">Train like an athlete. No end date.</div></div>`;
   }
- 
+
   const lastCheck=S.metrics.length?new Date(S.metrics[S.metrics.length-1].date):null;
   const daysSince=lastCheck?Math.floor((new Date()-lastCheck)/(1000*60*60*24)):999;
   if(daysSince>=7||S.metrics.length===0){
@@ -583,15 +606,15 @@ function renderHome(){
   }else{
     document.getElementById('weekly-check-wrap').innerHTML=`<div class="card" style="margin-bottom:10px"><div class="card-title">Next check-in in ${7-daysSince} day${7-daysSince!==1?'s':''}</div><div class="card-sub">Last checked ${daysSince} day${daysSince!==1?'s':''} ago</div></div>`;
   }
- 
+
   document.getElementById('mob-status').innerHTML=
     (ml.morning?'<span class="mob-chip done">Morning ✓</span>':'<span class="mob-chip pending">Morning</span>')+
     (ml.evening?'<span class="mob-chip done">Evening ✓</span>':'<span class="mob-chip pending">Evening</span>');
 }
- 
+
 function advanceBlock(){
   if(S.block<3){S.block++;save();renderHome();renderSessCards();alert('Welcome to Block '+(S.block)+'! 🔥');}}
- 
+
 function getNextSession(){
   if(!S.sessLog.length)return{...SESSION_ORDER[0]};
   const blockSess=SESSION_ORDER.filter(s=>s.block===S.block);
@@ -602,16 +625,16 @@ function getNextSession(){
   if(idx===-1||idx===blockSess.length-1)return{...blockSess[0]};
   return{...blockSess[idx+1]};
 }
- 
+
 // ── SESSION ─────────────────────────────────────────────────────────────────
 function getExs(sess){const a=[];sess.parts.forEach(p=>p.ex.forEach(e=>a.push({...e,part:p.name})));return a;}
- 
+
 function selBlock(n,btn){
   S.block=n;S.selSess=null;
   document.querySelectorAll('.block-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   renderSessCards();save();
 }
- 
+
 function renderSessCards(){
   const c=document.getElementById('sess-cards');c.innerHTML='';
   const sessions=SESSION_ORDER.filter(s=>s.block===S.block);
@@ -625,9 +648,9 @@ function renderSessCards(){
   // sync block buttons
   document.querySelectorAll('.block-btn').forEach((b,i)=>{b.classList.toggle('active',i+1===S.block);});
 }
- 
+
 function beginSess(){if(S.selSess)launchSessionById(S.selSess.id,S.selSess.block);}
- 
+
 function launchSessionById(id,block){
   const sessData=DB[id];if(!sessData)return;
   S.block=block;S.activeSess={...sessData,id};S.exIdx=0;
@@ -639,7 +662,7 @@ function launchSessionById(id,block){
   goScreen('session',document.querySelectorAll('.nav-btn')[1]);
   renderExList();renderActiveEx();
 }
- 
+
 function renderExList(){
   const list=document.getElementById('ex-list');list.innerHTML='';
   let lastPart='';
@@ -652,9 +675,9 @@ function renderExList(){
     list.appendChild(d);
   });
 }
- 
+
 function getExKey(ex){return(S.activeSess.id+'_'+ex.n).replace(/\s+/g,'_').toLowerCase();}
- 
+
 function renderActiveEx(){
   const exs=getExs(S.activeSess);if(!exs.length)return;
   const ex=exs[S.exIdx];clearTimers();
@@ -663,7 +686,7 @@ function renderActiveEx(){
   document.getElementById('ae-cue').textContent=ex.c;
   vidQuery=ex.v||ex.n;
   document.getElementById('vid-label').textContent='Watch "'+ex.n.substring(0,22)+(ex.n.length>22?'...':'')+'"';
- 
+
   // Timer
   const ts=document.getElementById('timed-sec');
   if(ex.t){
@@ -673,7 +696,7 @@ function renderActiveEx(){
     document.getElementById('ex-bar').classList.remove('alert');
     updateExDisp();
   }else ts.style.display='none';
- 
+
   // Score box
   const exKey=getExKey(ex);
   const hist=S.exerciseHistory[exKey]||[];
@@ -681,7 +704,7 @@ function renderActiveEx(){
   const cur=S.sessionScores[S.exIdx]||{};
   const sb=document.getElementById('score-box');
   const sp=document.getElementById('score-prev');
- 
+
   if(ex.sc==='none'){
     sb.style.display='none';
   }else{
@@ -701,7 +724,7 @@ function renderActiveEx(){
       sp.textContent=prev?`Last: ${prev.distance||'?'}cm`:'No previous data';
     }
   }
- 
+
   // Set dots
   const dots=document.getElementById('set-dots');dots.innerHTML='';
   const sc=parseSets(ex.s);if(!S.doneSets[S.exIdx])S.doneSets[S.exIdx]=0;
@@ -712,7 +735,7 @@ function renderActiveEx(){
     dots.appendChild(dot);
   }
 }
- 
+
 function saveScore(){
   const ex=getExs(S.activeSess)[S.exIdx];
   const score={date:new Date().toISOString()};
@@ -727,12 +750,12 @@ function saveScore(){
   const todayEntry=S.exerciseHistory[exKey].find(e=>new Date(e.date).toDateString()===new Date().toDateString());
   if(todayEntry){Object.assign(todayEntry,score);}else{S.exerciseHistory[exKey].push(score);}
 }
- 
+
 function parseSets(s){const m=s.match(/(\d+)×/);if(m)return parseInt(m[1]);if(s.includes('HSR'))return 4;return 3;}
 function openVid(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(vidQuery),'_blank');}
 function nextEx(){const exs=getExs(S.activeSess);if(S.exIdx<exs.length-1){S.doneEx.add(S.exIdx);S.exIdx++;renderActiveEx();renderExList();startRest(120);}}
 function prevEx(){if(S.exIdx>0){S.exIdx--;renderActiveEx();renderExList();}}
- 
+
 function startRest(sec){
   clearTimers();S.restDur=sec;S.restRem=sec;
   document.getElementById('rest-box').style.display='block';updateRestDisp();
@@ -751,7 +774,7 @@ function updateRestDisp(){
 }
 function skipRest(){clearInterval(S.restTmr);document.getElementById('rest-box').style.display='none';}
 function addRest(s){S.restRem+=s;updateRestDisp();}
- 
+
 function toggleEx(){
   if(S.exRun){clearInterval(S.exTmr);S.exRun=false;document.getElementById('ex-btn').textContent='Resume';}
   else{
@@ -777,7 +800,7 @@ function updateExDisp(){
   if(S.exRem<=5&&S.exRem>0){document.getElementById('ex-disp').classList.add('alert');document.getElementById('ex-bar').classList.add('alert');}
 }
 function clearTimers(){clearInterval(S.restTmr);clearInterval(S.exTmr);S.exRun=false;}
- 
+
 function endSess(){
   clearTimers();
   // save all scores
@@ -790,7 +813,7 @@ function endSess(){
   document.getElementById('sel-view').style.display='block';
   S.activeSess=null;renderSessCards();renderHome();
 }
- 
+
 // ── MOBILITY ─────────────────────────────────────────────────────────────────
 function showMobTab(tab){
   document.getElementById('mob-morning').style.display=tab==='morning'?'block':'none';
@@ -798,7 +821,7 @@ function showMobTab(tab){
   document.getElementById('mob-tab-m').style.cssText=tab==='morning'?'border-color:var(--accent);color:var(--accent)':'';
   document.getElementById('mob-tab-e').style.cssText=tab==='evening'?'border-color:var(--accent);color:var(--accent)':'';
 }
- 
+
 function renderMobility(){
   ['morning','evening'].forEach(type=>{
     const list=document.getElementById('mob-'+type+'-list');list.innerHTML='';
@@ -809,16 +832,16 @@ function renderMobility(){
     });
   });
 }
- 
+
 function logMob(type){
   const today=new Date().toDateString();if(!S.mobLog[today])S.mobLog[today]={};
   S.mobLog[today][type]=true;save();renderHome();
   alert(type==='morning'?'Morning mobility logged ✓':'Evening mobility logged ✓');
 }
- 
+
 // ── WEEKLY CHECK-IN ─────────────────────────────────────────────────────────────────
 function initWeeklyCheck(){S.wcStep=0;S.wcData={};renderWCStep();}
- 
+
 function renderWCStep(){
   const steps=WEEKLY_CHECKS;
   document.getElementById('wc-progress').style.width=Math.round((S.wcStep/steps.length)*100)+'%';
@@ -837,7 +860,7 @@ function renderWCStep(){
   document.getElementById('wc-content').innerHTML=`<div class="check-step"><div class="check-step-num">Test ${S.wcStep+1} of ${steps.length}</div><div class="check-step-title">${step.title}</div><div class="check-step-inst">${step.inst}</div>${step.v?`<div style="margin-bottom:12px"><span class="video-link" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${step.v}'),'_blank')">▶ See how to do this test</span></div>`:''} ${timerHTML}${fieldsHTML}<div style="display:flex;gap:8px;margin-top:4px">${S.wcStep>0?`<button class="btn ghost" onclick="wcBack()">Back</button>`:''}<button class="btn primary" style="flex:1" onclick="wcNext()">Next</button></div></div>`;
   step.fields.forEach(f=>{if(S.wcData[f.key]!==undefined){const el=document.getElementById('wc-'+f.key);if(el)el.value=S.wcData[f.key];}});
 }
- 
+
 let wcTimerInt=null,wcTimerSec=0,wcTimerRunning=false;
 function toggleWCTimer(){
   if(wcTimerRunning){clearInterval(wcTimerInt);wcTimerRunning=false;document.getElementById('wc-timer-btn').textContent='Resume';}
@@ -847,7 +870,7 @@ function toggleWCTimer(){
 function resetWCTimer(){clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;const el=document.getElementById('wc-timer');if(el)el.textContent='0:00';const btn=document.getElementById('wc-timer-btn');if(btn)btn.textContent='Start';}
 function wcNext(){const step=WEEKLY_CHECKS[S.wcStep];step.fields.forEach(f=>{const el=document.getElementById('wc-'+f.key);if(el&&el.value)S.wcData[f.key]=f.ta?el.value:parseFloat(el.value)||el.value;});if(step.timed&&wcTimerSec>0)S.wcData[step.id+'_time']=wcTimerSec;clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;S.wcStep++;renderWCStep();}
 function wcBack(){clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;S.wcStep--;renderWCStep();}
- 
+
 // ── PROGRESS ─────────────────────────────────────────────────────────────────
 function renderProg(){
   const ms=S.metrics;const l=ms[ms.length-1];
@@ -856,7 +879,7 @@ function renderProg(){
      <div class="stat-card"><div class="stat-label">Pull-ups</div><div class="stat-val">${l.pullups||'—'}</div></div>
      <div class="stat-card"><div class="stat-label">Squat</div><div class="stat-val">${l.squat?l.squat+'kg':'—'}</div></div>
      <div class="stat-card"><div class="stat-label">KTW left</div><div class="stat-val">${l.ktwL?l.ktwL+'cm':'—'}</div></div>`;
- 
+
   function chart(container,label,data,unit){
     const vals=data.filter(v=>v!=null&&!isNaN(v));if(!vals.length){container.innerHTML+=`<div style="font-size:12px;color:var(--text3);margin-bottom:10px">${label}: no data yet</div>`;return;}
     const max=Math.max(...vals),min=Math.min(...vals),range=max-min||1;
@@ -876,7 +899,7 @@ function renderProg(){
     chart(sc,'Broad jump (cm)',ms.map(m=>m.broadJump),'cm');
     chart(sc,'Single-leg squat left',ms.map(m=>m.slsqL),'');
   }else{mc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';sc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';}
- 
+
   // Session history
   const sh=document.getElementById('sess-history');sh.innerHTML='';
   if(!S.sessLog.length){sh.innerHTML='<div style="font-size:13px;color:var(--text2)">No sessions yet.</div>';}
@@ -885,16 +908,88 @@ function renderProg(){
     c.innerHTML=`<div class="history-date">${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div><div style="font-size:13px;font-weight:500;color:var(--text)">${s.session}</div><div style="font-size:12px;color:var(--text2);margin-top:2px">${s.done}/${s.total} exercises completed</div>`;
     sh.appendChild(c);
   });}
- 
+
   const hist=document.getElementById('history');hist.innerHTML='';
   if(!ms.length){hist.innerHTML='<div style="font-size:13px;color:var(--text2)">No entries yet.</div>';return;}
-  [...ms].reverse().forEach(m=>{
+  [...ms].reverse().forEach((m,ri)=>{
+    const realIdx=ms.length-1-ri;
     const d=new Date(m.date);const c=document.createElement('div');c.className='history-card';
-    c.innerHTML=`<div class="history-date">${d.toLocaleDateString()}</div><div style="font-size:12px;color:var(--text2);line-height:1.8">${m.rating?`Rating: ${m.rating}/10 · `:''}${m.ktwL?`KTW L: ${m.ktwL}cm · `:''}${m.ktwR?`KTW R: ${m.ktwR}cm · `:''}${m.tt?`Toe: ${m.tt}cm · `:''}${m.squat?`Squat: ${m.squat}kg · `:''}${m.pullups?`Pull-ups: ${m.pullups} · `:''}${m.broadJump?`Jump: ${m.broadJump}cm`:''}${m.notes?`<br><em style="color:var(--text3)">${m.notes}</em>`:''}</div>`;
+    c.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div class="history-date" style="margin-bottom:0">${d.toLocaleDateString()}</div>
+        <button class="btn sm" onclick="openEditModal(${realIdx})" style="font-size:11px;padding:4px 10px">Edit</button>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.8">${m.rating?`Rating: ${m.rating}/10 · `:''}${m.ktwL?`KTW L: ${m.ktwL}cm · `:''}${m.ktwR?`KTW R: ${m.ktwR}cm · `:''}${m.tt?`Toe: ${m.tt}cm · `:''}${m.squat?`Squat: ${m.squat}kg · `:''}${m.pullups?`Pull-ups: ${m.pullups} · `:''}${m.broadJump?`Jump: ${m.broadJump}cm`:''}${m.notes?`<br><em style="color:var(--text3)">${m.notes}</em>`:''}</div>`;
     hist.appendChild(c);
   });
 }
- 
+
+// ── EDIT MODAL ─────────────────────────────────────────────────────────────────
+let editIdx=-1;
+const EDIT_FIELDS=[
+  {key:'ktwL',label:'Knee-to-wall left (cm)',type:'number'},
+  {key:'ktwR',label:'Knee-to-wall right (cm)',type:'number'},
+  {key:'hip90L',label:'Hip 90/90 left (1–5)',type:'number'},
+  {key:'hip90R',label:'Hip 90/90 right (1–5)',type:'number'},
+  {key:'tt',label:'Toe touch from floor (cm)',type:'number'},
+  {key:'slsqL',label:'Single-leg squat left (reps)',type:'number'},
+  {key:'slsqR',label:'Single-leg squat right (reps)',type:'number'},
+  {key:'pullups',label:'Pull-ups (reps or +kg)',type:'number'},
+  {key:'squat',label:'Back squat (kg)',type:'number'},
+  {key:'wallSit',label:'Wall sit (seconds)',type:'number'},
+  {key:'broadJump',label:'Broad jump (cm)',type:'number'},
+  {key:'rating',label:'Rating (1–10)',type:'number'},
+  {key:'notes',label:'Notes',type:'textarea'},
+];
+
+function openEditModal(idx){
+  editIdx=idx;
+  const m=S.metrics[idx];
+  document.getElementById('edit-modal-date').textContent=new Date(m.date).toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const fields=document.getElementById('edit-fields');
+  fields.innerHTML=EDIT_FIELDS.map(f=>`
+    <div class="edit-field">
+      <div class="edit-label">${f.label}</div>
+      ${f.type==='textarea'
+        ?`<textarea class="edit-input" id="ef-${f.key}">${m[f.key]||''}</textarea>`
+        :`<input class="edit-input" type="number" id="ef-${f.key}" value="${m[f.key]||''}" placeholder="—">`}
+    </div>`).join('');
+  document.getElementById('edit-modal').style.display='flex';
+}
+
+function closeEditModal(e){
+  if(e&&e.target!==document.getElementById('edit-modal'))return;
+  document.getElementById('edit-modal').style.display='none';
+  editIdx=-1;
+}
+
+function saveEdit(){
+  if(editIdx<0)return;
+  EDIT_FIELDS.forEach(f=>{
+    const el=document.getElementById('ef-'+f.key);
+    if(!el)return;
+    const val=el.value.trim();
+    if(val){S.metrics[editIdx][f.key]=f.type==='textarea'?val:parseFloat(val);}
+    else{delete S.metrics[editIdx][f.key];}
+  });
+  save();
+  document.getElementById('edit-modal').style.display='none';
+  editIdx=-1;
+  renderProg();
+  renderHome();
+}
+
+function deleteEntry(){
+  if(editIdx<0)return;
+  if(!confirm('Delete this check-in entry?'))return;
+  S.metrics.splice(editIdx,1);
+  save();
+  document.getElementById('edit-modal').style.display='none';
+  editIdx=-1;
+  renderProg();
+  renderHome();
+}
+
 load();
 </script>
 </body>
