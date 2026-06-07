@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,12 +59,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .cue-box{background:var(--bg3);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:12px;}
 .cue-label{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;}
 .cue-text{font-size:13px;color:var(--text2);line-height:1.5;}
-.set-tracker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.set-tracker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
 .set-dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;color:var(--text2);font-family:'DM Mono',monospace;transition:all 0.15s;}
 .set-dot.done{background:var(--accent);color:#000;border-color:var(--accent);}
+.score-box{background:var(--bg3);border-radius:10px;padding:12px;margin-bottom:12px;}
+.score-label{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+.score-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.score-input{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:15px;color:var(--text);font-family:'DM Mono',monospace;width:80px;outline:none;text-align:center;-webkit-appearance:none;}
+.score-input:focus{border-color:var(--accent);}
+.score-unit{font-size:12px;color:var(--text3);}
+.score-prev{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;}
 .timer-big{font-family:'DM Mono',monospace;font-size:52px;font-weight:500;color:var(--text);text-align:center;padding:12px 0;letter-spacing:-2px;}
+.timer-big.alert{color:var(--red);}
 .timer-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-bottom:12px;}
 .timer-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.5s linear;}
+.timer-fill.alert{background:var(--red);}
 .rest-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;}
 .rest-label{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;}
 .metric-row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
@@ -73,7 +83,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 textarea.metric-input{resize:vertical;min-height:70px;}
 .chart-bars{display:flex;align-items:flex-end;gap:4px;height:80px;margin:8px 0 4px;}
 .chart-col{flex:1;display:flex;flex-direction:column;align-items:center;}
-.chart-bar-fill{width:100%;background:rgba(200,241,53,0.25);border-radius:3px 3px 0 0;min-height:4px;position:relative;}
+.chart-bar-fill{width:100%;background:rgba(200,241,53,0.25);border-radius:3px 3px 0 0;min-height:4px;}
 .chart-bar-fill.latest{background:var(--accent);}
 .chart-bar-val{font-size:9px;color:var(--text3);text-align:center;margin-bottom:2px;font-family:'DM Mono',monospace;}
 .chart-bar-lbl{font-size:9px;color:var(--text3);text-align:center;margin-top:3px;font-family:'DM Mono',monospace;}
@@ -88,10 +98,7 @@ textarea.metric-input{resize:vertical;min-height:70px;}
 .sess-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
 .next-sess-card{background:linear-gradient(135deg,rgba(200,241,53,0.08),rgba(200,241,53,0.02));border:1px solid rgba(200,241,53,0.2);border-radius:14px;padding:16px;margin-bottom:10px;}
 .next-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
-.next-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:3px;}
-.next-sub{font-size:12px;color:var(--text2);margin-bottom:12px;}
 .weekly-check-card{background:linear-gradient(135deg,rgba(170,136,255,0.08),rgba(170,136,255,0.02));border:1px solid rgba(170,136,255,0.2);border-radius:14px;padding:16px;margin-bottom:10px;}
-.wc-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--purple);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
 .mob-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:6px;}
 .mob-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
 .mob-detail{font-size:11px;color:var(--text2);line-height:1.4;}
@@ -104,14 +111,22 @@ textarea.metric-input{resize:vertical;min-height:70px;}
 .check-input:focus{border-color:var(--accent);}
 .progress-bar-wrap{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:20px;}
 .progress-bar-fill{height:100%;background:var(--accent);border-radius:3px;transition:width 0.3s;}
+.part-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin:14px 0 6px;padding:4px 8px;background:rgba(200,241,53,0.06);border-radius:4px;display:inline-block;}
+.block-progress-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;}
+.gate-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.gate-item:last-child{border-bottom:none;}
+.gate-check{width:22px;height:22px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;}
+.gate-check.pass{background:var(--accent);border-color:var(--accent);color:#000;}
+.gate-check.fail{background:var(--bg3);color:var(--text3);}
+.gate-text{font-size:13px;color:var(--text);line-height:1.4;}
+.gate-sub{font-size:11px;color:var(--text2);margin-top:2px;}
 ::-webkit-scrollbar{width:0;}
 </style>
 </head>
 <body>
 <div id="app">
 <div id="content">
-
-<!-- HOME -->
+ 
 <div id="home" class="screen active">
   <div style="margin-bottom:20px">
     <div class="page-title" id="greeting">Good morning</div>
@@ -120,19 +135,17 @@ textarea.metric-input{resize:vertical;min-height:70px;}
   <div class="stat-grid" id="home-stats"></div>
   <div class="sl">Next session</div>
   <div id="next-sess-wrap"></div>
+  <div id="block-progress-wrap"></div>
   <div id="weekly-check-wrap"></div>
   <div class="sl">Daily mobility</div>
   <div class="card">
     <div class="card-title" style="margin-bottom:6px">Every single day</div>
     <div class="card-sub" style="margin-bottom:10px">Morning 10 min · Evening 10 min</div>
-    <div style="display:flex;gap:8px">
-      <button class="btn sm" onclick="goScreen('mobility',document.querySelectorAll('.nav-btn')[2])">Open mobility</button>
-    </div>
+    <button class="btn sm" onclick="goScreen('mobility',document.querySelectorAll('.nav-btn')[2])">Open mobility</button>
     <div style="display:flex;gap:8px;margin-top:10px" id="mob-status"></div>
   </div>
 </div>
-
-<!-- SESSION -->
+ 
 <div id="session" class="screen">
   <div id="sel-view">
     <div class="page-title">Session</div>
@@ -184,15 +197,19 @@ textarea.metric-input{resize:vertical;min-height:70px;}
         </div>
       </div>
       <div class="cue-box"><div class="cue-label">Coaching cue</div><div class="cue-text" id="ae-cue"></div></div>
-      <div style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">Sets</div>
+      <div class="score-box" id="score-box">
+        <div class="score-label">Log this set</div>
+        <div class="score-row" id="score-row"></div>
+        <div class="score-prev" id="score-prev"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">Sets completed</div>
       <div class="set-tracker" id="set-dots"></div>
     </div>
     <div class="sl">All exercises</div>
     <div id="ex-list"></div>
   </div>
 </div>
-
-<!-- MOBILITY -->
+ 
 <div id="mobility" class="screen">
   <div class="page-title">Daily mobility</div>
   <div class="page-sub">10 min morning · 10 min evening</div>
@@ -201,26 +218,24 @@ textarea.metric-input{resize:vertical;min-height:70px;}
     <button class="btn sm" id="mob-tab-e" onclick="showMobTab('evening')">Evening</button>
   </div>
   <div id="mob-morning">
-    <div style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">Wake up the joints. Activate what the body forgot overnight. Do this before coffee if possible.</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">Wake up every joint. Do this before anything else if possible.</div>
     <div id="mob-morning-list"></div>
     <button class="btn primary full" onclick="logMob('morning')" style="margin-top:8px">Mark morning done</button>
   </div>
   <div id="mob-evening" style="display:none">
-    <div style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">Undo the day. Do this after your longest sitting block — that's when the body needs it most.</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">Undo the day. Do this after your longest sitting block.</div>
     <div id="mob-evening-list"></div>
     <button class="btn primary full" onclick="logMob('evening')" style="margin-top:8px">Mark evening done</button>
   </div>
 </div>
-
-<!-- WEEKLY CHECK -->
+ 
 <div id="weekly" class="screen">
   <div class="page-title">Weekly check-in</div>
   <div class="page-sub" id="wc-sub">Test your mobility and strength</div>
   <div class="progress-bar-wrap"><div class="progress-bar-fill" id="wc-progress" style="width:0%"></div></div>
   <div id="wc-content"></div>
 </div>
-
-<!-- PROGRESS -->
+ 
 <div id="progress" class="screen">
   <div class="page-title">Progress</div>
   <div class="page-sub">Your numbers over time</div>
@@ -229,10 +244,12 @@ textarea.metric-input{resize:vertical;min-height:70px;}
   <div class="card" id="mob-chart"></div>
   <div class="sl">Strength</div>
   <div class="card" id="str-chart"></div>
-  <div class="sl">History</div>
+  <div class="sl">Session history</div>
+  <div id="sess-history"></div>
+  <div class="sl">Check-in history</div>
   <div id="history"></div>
 </div>
-
+ 
 </div>
 <nav id="bottom-nav">
   <button class="nav-btn active" onclick="goScreen('home',this)"><span class="nav-icon">⌂</span>Home</button>
@@ -242,50 +259,642 @@ textarea.metric-input{resize:vertical;min-height:70px;}
   <button class="nav-btn" onclick="goScreen('progress',this);renderProg()"><span class="nav-icon">↑</span>Progress</button>
 </nav>
 </div>
-
+ 
 <script>
-const SESSION_ORDER=[{block:1,id:'b1',name:'Movement restoration',sub:'Soft tissue · mobility · motor patterns · tendon prep'},{block:2,id:'b2a',name:'Session A — Posterior chain + push',sub:'Hinge · single-leg · glute · push · core · tendon'},{block:2,id:'b2b',name:'Session B — Squat + pull',sub:'Squat · calf · pull-up · row · core · shoulder'},{block:2,id:'b2c',name:'Session C — Carry + stability + rotation',sub:'Loaded carry · single-leg · rotation · balance'},{block:3,id:'b3a',name:'Session A — Lower power + posterior',sub:'Jump · sprint · hinge · explosive glute'},{block:3,id:'b3b',name:'Session B — Upper power + pull',sub:'Upper power · rotational · maintenance'},{block:3,id:'b3c',name:'Session C — Agility + change of direction',sub:'Lateral power · COD · reactive sprint · carry'}];
-const DB={b1:{name:'Movement restoration',sub:'Soft tissue · mobility · motor patterns · tendon prep',badge:'badge-green',parts:[{name:'Soft tissue',ex:[{n:'Left hip capsule release',s:'90 sec/side',t:true,d:90,c:'Foam roller on left glute/piriformis. Find the tender spot and hold — don\'t roll fast. Left side is priority every session.',v:'foam roller glute piriformis release'},{n:'Hamstring soft tissue',s:'60 sec/side',t:true,d:60,c:'Slow passes on hamstrings. Pause on tight spots. Not a massage — a release.',v:'foam roller hamstring release'},{n:'Calf and achilles release',s:'45 sec/side',t:true,d:45,c:'Foam roller base of calf. Ankle circles after.',v:'foam roller calf achilles release'}]},{name:'Joint mobility',ex:[{n:'Hip CARs — left extra round',s:'5–6/side',t:false,c:'5 full slow circles each direction each side. Left hip gets one extra round. Feel the joint, don\'t rush.',v:'hip CARs controlled articular rotations'},{n:'90/90 IR bias — left focus',s:'2× left · 1× right',t:true,d:90,c:'Internal rotation side of left hip. Hold 90 sec. PAILs 20 sec. RAILs 20 sec. Left gets double rounds.',v:'90 90 hip stretch PAILs RAILs'},{n:'Knee-to-wall ankle mobility',s:'2×10/side',t:false,c:'Foot 8cm from wall. Drive knee over pinky toe. 10 slow reps. Progress 1cm when clean.',v:'knee to wall ankle dorsiflexion mobility'},{n:'Thoracic cat-cow rotation',s:'8/side',t:false,c:'On all fours. Rotate upper back open each side.',v:'thoracic rotation cat cow mobility'},{n:'World\'s greatest stretch',s:'5/side',t:false,c:'Hip + thoracic + hamstring + shoulder. Slow and deliberate.',v:'worlds greatest stretch mobility'}]},{name:'Motor pattern retraining',ex:[{n:'Glute activation — clam shells',s:'3×12',t:false,c:'Side lying. Open top knee. Squeeze glute at top.',v:'clam shell glute activation'},{n:'Glute bridge hold',s:'3×12 · 2 sec hold',t:false,c:'Squeeze hard at top. 2 sec hold. Lower slowly.',v:'glute bridge hold activation'},{n:'Single-leg glute bridge',s:'3×10/side',t:false,c:'One leg extended. Drive through heel. Left glute is priority.',v:'single leg glute bridge'},{n:'Active hamstring stretch',s:'3×8/side',t:false,c:'Standing, lift leg straight, dorsiflex ankle, hold 5 sec.',v:'active hamstring stretch standing'},{n:'Hip hinge wall drill',s:'3×10',t:false,c:'Stand 30cm from wall. Hinge back until glutes touch. Neutral spine.',v:'hip hinge wall drill beginner'},{n:'Box squat — depth control',s:'3×8',t:false,c:'Sit back to box at parallel. Pause 2 sec. Lower back stays neutral.',v:'box squat depth control'},{n:'Single-leg balance',s:'3×30 sec/side',t:true,d:30,c:'Wk 1–2 eyes open. Wk 3–5 eyes closed. Left side extra set.',v:'single leg balance proprioception'},{n:'Dead bug — slow',s:'3×6/side',t:false,c:'Lower back on floor entire time. 5 sec lowering.',v:'dead bug core slow'},{n:'Bird dog — with hold',s:'3×6/side',t:false,c:'3 sec hold at full extension. Anti-rotation core.',v:'bird dog hold core'}]},{name:'Tendon preparation',ex:[{n:'Wall sit isometric',s:'3×30–45 sec',t:true,d:40,c:'90°, back flat. Do when fatigued — maximum tendon stimulus.',v:'wall sit isometric tendon loading'},{n:'Iso split squat hold',s:'3×25 sec/side',t:true,d:25,c:'Hold at 90°. Hip flexor + patellar tendon simultaneously.',v:'isometric split squat hold'},{n:'Single-leg calf iso hold',s:'3×20 sec/side',t:true,d:20,c:'Rise to tiptoe on one foot. Hold 20 sec. Achilles loading.',v:'single leg calf raise isometric'}]}]},b2a:{name:'Session A — Posterior chain + push',sub:'Hinge · split squat · glute · push · core · tendon',badge:'badge-purple',parts:[{name:'Main work',ex:[{n:'Romanian deadlift',s:'HSR: 3×12 → 4×6 · 60–70kg',t:false,c:'3-3 tempo. Hinge from hips, load the hamstrings. Add weight every 2 weeks when tempo stays clean.',v:'Romanian deadlift HSR form'},{n:'Bulgarian split squat',s:'HSR/side · left extra set · 12kg DBs',t:false,c:'Left side extra set every session. 3-3 tempo.',v:'Bulgarian split squat dumbbell technique'},{n:'Barbell hip thrust',s:'4×10 · 1 sec pause · 50–70kg',t:false,c:'1 sec pause at top. Full glute contraction — not a bounce.',v:'barbell hip thrust form'},{n:'DB press',s:'4×8 · 18–22kg each',t:false,c:'Scapulae engaged. 3 sec eccentric.',v:'dumbbell press form'},{n:'Dead bug with band',s:'3×8/side',t:false,c:'Band adds resistance. Lower back stays on floor.',v:'dead bug resistance band'},{n:'Wall sit — progressed',s:'3×60 sec',t:true,d:60,c:'60 sec now. Add plate on thighs when easy.',v:'wall sit weighted isometric'}]}]},b2b:{name:'Session B — Squat + pull',sub:'Squat · calf · pull-up · row · core · shoulder',badge:'badge-purple',parts:[{name:'Main work',ex:[{n:'Back squat',s:'HSR: 3×12 → 4×6 · 50–65kg',t:false,c:'Full depth, neutral lower back. 3-3 tempo.',v:'back squat form depth'},{n:'Standing calf raise',s:'HSR · +20–30kg',t:false,c:'3-3 tempo. Full range. Achilles tendon loading.',v:'standing calf raise HSR'},{n:'Seated calf raise',s:'HSR · +20–30kg',t:false,c:'Knee bent hits soleus. Both positions every session.',v:'seated calf raise tendon'},{n:'Weighted pull-up',s:'4×5–6 · +5–10kg',t:false,c:'Full dead-hang at bottom. No kipping.',v:'weighted pull up technique'},{n:'Single-arm row',s:'4×10/side · 22–28kg',t:false,c:'Scapular retraction at top, every rep.',v:'single arm dumbbell row'},{n:'Pallof press',s:'3×10/side',t:false,c:'Press out fully, hold 1 sec, return.',v:'Pallof press anti rotation'},{n:'Face pulls',s:'3×20 — forever',t:false,c:'Every Session B. Every week. Forever.',v:'face pulls shoulder health'}]}]},b2c:{name:'Session C — Carry + stability + rotation',sub:'Loaded carry · single-leg · rotation · balance',badge:'badge-purple',parts:[{name:'Main work',ex:[{n:'Farmer\'s carry',s:'4×40m · 32–36kg/hand',t:false,c:'~50% BW per hand. Don\'t let posture break.',v:'farmers carry technique'},{n:'Suitcase carry',s:'3×25m/side · 24–28kg',t:false,c:'One side only. Anti-lateral flexion.',v:'suitcase carry core'},{n:'Single-leg RDL',s:'3×8/side · 12–16kg',t:false,c:'Balance + posterior chain. Left side extra set.',v:'single leg RDL dumbbell'},{n:'Med ball rotational throw',s:'3×8/side · 6–8kg',t:false,c:'Rotate from hips. Max intent every throw.',v:'med ball rotational throw wall'},{n:'Cable external rotation',s:'3×12/side',t:false,c:'3 sec eccentric. Rotator cuff longevity.',v:'cable external rotation rotator cuff'},{n:'Single-leg balance — eyes closed',s:'3×30 sec/side',t:true,d:30,c:'Eyes closed. Left side extra set.',v:'single leg balance eyes closed'}]}]},b3a:{name:'Session A — Lower power + posterior',sub:'Jump · sprint · hinge · explosive glute',badge:'badge-orange',parts:[{name:'Power — always first',ex:[{n:'Box jump',s:'4×4 · max height',t:false,c:'Max height. Soft landing. Step down. Full 60–90 sec reset.',v:'box jump technique landing'},{n:'Broad jump',s:'3×4 · max distance',t:false,c:'Max distance. Stick landing 2 sec.',v:'broad jump plyometric'},{n:'Short sprint',s:'6×15m · full recovery',t:false,c:'Maximal effort. 75–90 sec recovery. Pure speed.',v:'sprint acceleration technique'}]},{name:'Maintenance',ex:[{n:'RDL — maintenance',s:'2×6 · block 2 load',t:false,c:'2 heavy sets. Keep posterior chain strong.',v:'Romanian deadlift maintenance'},{n:'Explosive hip thrust',s:'3×8',t:false,c:'Drive up as fast as possible. Controlled eccentric.',v:'explosive hip thrust power'}]}]},b3b:{name:'Session B — Upper power + pull',sub:'Upper power · rotational · maintenance',badge:'badge-orange',parts:[{name:'Power — always first',ex:[{n:'Plyo push-up',s:'4×5',t:false,c:'Hands leave the floor. Full reset between reps.',v:'plyometric push up explosive'},{n:'Med ball rotational slam',s:'3×5/side · 8–10kg',t:false,c:'Full rotation, slam into floor. Max intent.',v:'med ball rotational slam'}]},{name:'Maintenance',ex:[{n:'Weighted pull-up — maintenance',s:'3×4–5 · +10–15kg',t:false,c:'Heavy, low reps. Maintain pulling strength.',v:'weighted pull up heavy'},{n:'Back squat — maintenance',s:'2×5 · block 2 load',t:false,c:'2 heavy sets. Quality under load.',v:'back squat maintenance'},{n:'Pallof press rotation',s:'3×8/side',t:false,c:'Rotate at end of each press.',v:'Pallof press rotation'},{n:'Face pulls',s:'3×20 — forever',t:false,c:'Every session. Non-negotiable.',v:'face pulls shoulder'}]}]},b3c:{name:'Session C — Agility + change of direction',sub:'Lateral power · COD · reactive sprint · carry',badge:'badge-orange',parts:[{name:'Agility — always first',ex:[{n:'Lateral bounds — stick landing',s:'4×5/side',t:false,c:'Max lateral distance. Stick 2 sec. Deceleration is the point.',v:'lateral bound skater jump'},{n:'5-10-5 shuttle',s:'5× · time every rep',t:false,c:'Time yourself every session. Weekly metric — track it.',v:'5 10 5 shuttle drill agility'},{n:'Depth drop to sprint',s:'4×4',t:false,c:'Step off box, land, sprint 10m immediately.',v:'depth drop sprint reactive'}]},{name:'Carry + stability',ex:[{n:'Farmer\'s carry — heavy',s:'4×40m',t:false,c:'Heavier than block 2.',v:'farmers carry heavy'},{n:'Reactive single-leg stability',s:'3×8/side',t:false,c:'Balance while catching and throwing a ball.',v:'single leg reactive balance'}]}]}};
-const MOBILITY={morning:[{n:'Hip CARs — left priority',d:'5 slow full circles each direction, each side. Left hip gets one extra round.',c:'The most important 3 minutes of your day. Feel the joint — don\'t rush. Slow = effective.',t:false,v:'hip CARs morning routine'},{n:'90/90 stretch + PAILs/RAILs',d:'1 min hold each side. PAILs 20 sec. RAILs 20 sec.',c:'Left side gets double rounds every time. Contract INTO the stretch (PAILs), then pull deeper (RAILs). This is active mobility not passive stretching.',t:true,d2:60,v:'90 90 hip PAILs RAILs'},{n:'World\'s greatest stretch',d:'4 reps each side. Slow and deliberate.',c:'Hip + thoracic + hamstring + shoulder in one movement. Don\'t rush through it.',t:false,v:'worlds greatest stretch morning'},{n:'Thoracic cat-cow + rotation',d:'8 reps each side',c:'On all fours. Full spine wave into cat-cow, then rotate upper back open each side. Wakes up the thoracic chain.',t:false,v:'thoracic mobility cat cow rotation'},{n:'Shoulder CARs',d:'5 slow full circles each direction, each side',c:'Slow and controlled. Full range without compensation. This is joint health work for your rotator cuff.',t:false,v:'shoulder CARs controlled articular rotations'}],evening:[{n:'Couch stretch — hip flexor',d:'90 sec each side',c:'Best hip flexor release for a desk worker. Non-negotiable. Left side gets extra 30 sec.',t:true,d2:90,v:'couch stretch hip flexor release'},{n:'Active hamstring stretch',d:'3×8 each side · 5 sec hold each',c:'Standing, lift leg straight, dorsiflex ankle, hold 5 sec. Active not passive — trains the nervous system.',t:false,v:'active hamstring stretch standing'},{n:'Knee-to-wall ankle mobility',d:'2×10 each side. Slow reps.',c:'Foot 8cm from wall. Progress 1cm back when you can reach cleanly. Track your distance — this is a metric.',t:false,v:'knee to wall ankle dorsiflexion'},{n:'Thoracic foam roller extension',d:'8–10 slow reps each side',c:'Undo the desk. Find each stiff segment and pause there. This is the most important evening release.',t:false,v:'thoracic foam roller extension mobility'},{n:'Wrist + forearm release',d:'60 sec each side',c:'For tennis players. Extend wrist, other hand gently pulls fingers back. Hold tight spots. Prevents tennis elbow.',t:true,d2:60,v:'wrist forearm stretch tennis players'},{n:'Neck and upper trap release',d:'30 sec each side · gentle tilt',c:'Tilt ear to shoulder, gentle hand pressure, breathe. Desk workers carry tension here — release it before sleep.',t:true,d2:30,v:'neck upper trap stretch desk workers'},{n:'Deep breathing — diaphragm',d:'5 slow breaths · 4 sec in · 6 sec out',c:'Nose in, belly out. Activates parasympathetic nervous system. Better sleep = better recovery.',t:false,v:'diaphragmatic breathing recovery sleep'}]};
-const WEEKLY_CHECKS=[{id:'ktw',title:'Knee-to-wall test',inst:'Stand with your foot 8cm from a wall. Drive your knee forward over your pinky toe without letting your heel lift. Note the distance you can achieve on each side.',fields:[{label:'Left side (cm)',key:'ktwL',ph:'8'},{label:'Right side (cm)',key:'ktwR',ph:'9'}],timed:false,v:'knee to wall ankle dorsiflexion test'},{id:'9090',title:'90/90 hip test',inst:'Sit on the floor in 90/90 position. How close does your back knee get to the floor on each side? Rate from 1 (far from floor) to 5 (floor easily).',fields:[{label:'Left internal rotation (1–5)',key:'hip90L',ph:'3'},{label:'Right internal rotation (1–5)',key:'hip90R',ph:'4'}],timed:false,v:'90 90 hip mobility test'},{id:'tt',title:'Toe touch test',inst:'Stand straight, legs straight. Reach toward the floor. Measure how far your fingertips are from the floor in cm.',fields:[{label:'Distance from floor (cm)',key:'tt',ph:'30'}],timed:false,v:'standing toe touch hamstring flexibility test'},{id:'slsq',title:'Single-leg squat',inst:'Stand on one leg. Lower to half squat (45°). How many clean reps can you do without the knee collapsing inward?',fields:[{label:'Left (clean reps)',key:'slsqL',ph:'5'},{label:'Right (clean reps)',key:'slsqR',ph:'6'}],timed:false,v:'single leg squat test assessment'},{id:'pu',title:'Pull-up test',inst:'Dead hang. Chin over bar. How many clean reps? If weighted, note the weight added.',fields:[{label:'Reps (or +kg added)',key:'pullups',ph:'8'}],timed:false,v:'pull up test max reps'},{id:'sq',title:'Back squat weight',inst:'What weight did you use for your heaviest set this week with clean 3-3 tempo and full depth?',fields:[{label:'Weight (kg)',key:'squat',ph:'50'}],timed:false,v:'back squat technique assessment'},{id:'ws',title:'Wall sit hold',inst:'Sit against wall at 90°. Back flat. Time how long you can hold.',fields:[{label:'Hold time (seconds)',key:'wallSit',ph:'45'}],timed:true,v:'wall sit isometric hold test'},{id:'bj',title:'Broad jump',inst:'Stand, jump forward as far as possible. Land and hold for 2 seconds. Measure from take-off to heels.',fields:[{label:'Distance (cm)',key:'broadJump',ph:'180'}],timed:false,v:'broad jump standing long jump test'},{id:'notes',title:'How do you feel?',inst:'Rate this week overall and leave any notes about what\'s improving, what\'s tight, or what needs attention.',fields:[{label:'Overall rating (1–10)',key:'rating',ph:'7'},{label:'Notes',key:'notes',ph:'e.g. left hip feeling more open, shoulders good...',ta:true}],timed:false,v:null}];
-let S={block:1,selSess:null,activeSess:null,exIdx:0,doneEx:new Set(),doneSets:{},restTmr:null,exTmr:null,exRun:false,exDur:0,exRem:0,restRem:0,restDur:0,metrics:[],mobLog:{},sessLog:{},wcStep:0,wcData:{}};
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+let audioCtx=null;
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function beep(freq,dur,vol,type){
+  try{
+    const ctx=getAudioCtx();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.frequency.value=freq;osc.type=type||'sine';
+    gain.gain.setValueAtTime(vol||0.3,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    osc.start(ctx.currentTime);osc.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function alarmDone(){beep(880,0.15,0.4);setTimeout(()=>beep(880,0.15,0.4),200);setTimeout(()=>beep(1100,0.4,0.5),450);}
+function alarmWarning(){beep(660,0.1,0.2);}
+function unlockAudio(){try{getAudioCtx().resume();}catch(e){}}
+document.addEventListener('touchstart',unlockAudio,{once:true});
+document.addEventListener('click',unlockAudio,{once:true});
+ 
+// ── DATA ─────────────────────────────────────────────────────────────────
+const SESSION_ORDER=[
+  {block:1,id:'b1a',name:'Session 1A — Lower body + core',sub:'Hip mobility · glutes · hamstrings · ankle · tendon prep'},
+  {block:1,id:'b1b',name:'Session 1B — Upper body + thoracic',sub:'Shoulder mobility · thoracic · pull-up · push · scapular control'},
+  {block:2,id:'b2a',name:'Session A — Posterior chain + push',sub:'Hinge · split squat · glute · press · core · tendon'},
+  {block:2,id:'b2b',name:'Session B — Squat + pull',sub:'Squat · calf · pull-up · row · core · shoulder'},
+  {block:2,id:'b2c',name:'Session C — Carry + stability + rotation',sub:'Loaded carry · single-leg · rotation · balance'},
+  {block:3,id:'b3a',name:'Session A — Lower power + posterior',sub:'Jump · sprint · hinge · explosive glute'},
+  {block:3,id:'b3b',name:'Session B — Upper power + pull',sub:'Upper power · rotational · maintenance'},
+  {block:3,id:'b3c',name:'Session C — Agility + change of direction',sub:'Lateral power · COD · reactive sprint · carry'},
+];
+ 
+// score types: 'weight_reps' | 'reps' | 'time' | 'distance' | 'none'
+const DB={
+  b1a:{name:'Session 1A — Lower body + core',sub:'Hip mobility · glutes · hamstrings · ankle · tendon prep',badge:'badge-green',parts:[
+    {name:'Soft tissue',ex:[
+      {n:'Left hip capsule release',s:'90 sec/side',t:true,d:90,sc:'time',c:'Foam roller on left glute/piriformis. Find the tender spot and hold.',v:'foam roller glute piriformis release'},
+      {n:'Hamstring soft tissue',s:'60 sec/side',t:true,d:60,sc:'time',c:'Slow passes on hamstrings. Pause on tight spots.',v:'foam roller hamstring release'},
+      {n:'Calf and achilles release',s:'45 sec/side',t:true,d:45,sc:'none',c:'Foam roller base of calf. Ankle circles after.',v:'foam roller calf achilles release'},
+    ]},
+    {name:'Joint mobility',ex:[
+      {n:'Hip CARs — left priority',s:'5–6/side',t:false,sc:'none',c:'5 full slow circles each direction. Left gets one extra round every session.',v:'hip CARs controlled articular rotations'},
+      {n:'90/90 IR bias — left focus',s:'2× left · 1× right',t:true,d:90,sc:'none',c:'Hold 90 sec. PAILs 20 sec. RAILs 20 sec. Left gets double rounds.',v:'90 90 hip stretch PAILs RAILs'},
+      {n:'Knee-to-wall ankle',s:'2×10/side',t:false,sc:'distance',c:'Foot 8cm from wall. Progress 1cm when clean. Log your best distance.',v:'knee to wall ankle dorsiflexion mobility'},
+      {n:'World\'s greatest stretch',s:'5/side',t:false,sc:'none',c:'Hip + thoracic + hamstring + shoulder. Slow and deliberate.',v:'worlds greatest stretch mobility'},
+    ]},
+    {name:'Motor patterns',ex:[
+      {n:'Clam shells',s:'3×12',t:false,sc:'reps',c:'Squeeze glute at top. Wake the glutes before loading.',v:'clam shell glute activation'},
+      {n:'Glute bridge hold',s:'3×12 · 2 sec',t:false,sc:'reps',c:'Squeeze hard at top. 2 sec hold. Lower slowly.',v:'glute bridge hold activation'},
+      {n:'Single-leg glute bridge',s:'3×10/side',t:false,sc:'reps',c:'Left glute is priority.',v:'single leg glute bridge'},
+      {n:'Active hamstring stretch',s:'3×8/side',t:false,sc:'none',c:'Standing, lift leg straight, dorsiflex ankle, hold 5 sec.',v:'active hamstring stretch standing'},
+      {n:'Hip hinge wall drill',s:'3×10',t:false,sc:'none',c:'Stand 30cm from wall. Hinge until glutes touch. Neutral spine.',v:'hip hinge wall drill beginner'},
+      {n:'Box squat — depth control',s:'3×8',t:false,sc:'reps',c:'Sit back to box at parallel. Pause 2 sec. Lower back neutral.',v:'box squat depth control'},
+      {n:'Single-leg balance',s:'3×30 sec/side',t:true,d:30,sc:'time',c:'Wk 1–2 eyes open. Wk 3–5 eyes closed. Left extra set.',v:'single leg balance proprioception'},
+      {n:'Dead bug — slow',s:'3×6/side',t:false,sc:'reps',c:'Lower back on floor entire time. 5 sec lowering.',v:'dead bug core slow'},
+      {n:'Bird dog — with hold',s:'3×6/side',t:false,sc:'reps',c:'3 sec hold at full extension.',v:'bird dog hold core'},
+    ]},
+    {name:'Tendon prep',ex:[
+      {n:'Wall sit isometric',s:'3×30–45 sec',t:true,d:40,sc:'time',c:'90°, back flat. Do when fatigued — max tendon stimulus.',v:'wall sit isometric tendon loading'},
+      {n:'Iso split squat hold',s:'3×25 sec/side',t:true,d:25,sc:'time',c:'Hold at 90°. Hip flexor + patellar tendon.',v:'isometric split squat hold'},
+      {n:'Single-leg calf iso hold',s:'3×20 sec/side',t:true,d:20,sc:'time',c:'Rise to tiptoe. Hold 20 sec. Achilles loading.',v:'single leg calf raise isometric'},
+    ]},
+  ]},
+  b1b:{name:'Session 1B — Upper body + thoracic',sub:'Shoulder mobility · thoracic · pull-up · push · scapular control',badge:'badge-green',parts:[
+    {name:'Soft tissue',ex:[
+      {n:'Upper back foam roller',s:'60 sec',t:true,d:60,sc:'none',c:'Slow passes on thoracic spine. Pause on stiff segments.',v:'foam roller upper back thoracic'},
+      {n:'Lat release',s:'45 sec/side',t:true,d:45,sc:'none',c:'Foam roller on lat, arm overhead. Tight lats pull shoulder forward.',v:'foam roller lat release'},
+      {n:'Pec minor release',s:'45 sec/side',t:true,d:45,sc:'none',c:'Lacrosse ball near shoulder. Tight pec minor causes impingement.',v:'pec minor release lacrosse ball'},
+    ]},
+    {name:'Joint mobility',ex:[
+      {n:'Hip CARs — left priority',s:'5/side',t:false,sc:'none',c:'Non-negotiable every session. Left gets one extra round.',v:'hip CARs controlled articular rotations'},
+      {n:'Shoulder CARs',s:'5/side',t:false,sc:'none',c:'Full slow circles with arm. Keep scapula still. Feel every degree.',v:'shoulder CARs controlled articular rotations'},
+      {n:'Thoracic extension on foam roller',s:'8 reps',t:false,sc:'none',c:'Segment by segment extension. Pause where stiff.',v:'thoracic extension foam roller mobility'},
+      {n:'Thoracic rotation — seated',s:'10/side',t:false,sc:'none',c:'Arms crossed on chest. Rotate upper back only.',v:'thoracic rotation seated mobility'},
+      {n:'Wall angel',s:'3×10',t:false,sc:'reps',c:'Back flat on wall, arms goal-post. Slide overhead maintaining contact.',v:'wall angel scapular mobility'},
+    ]},
+    {name:'Motor patterns',ex:[
+      {n:'Pull-up — strict 3-3 tempo',s:'3×5',t:false,sc:'reps',c:'Dead hang at bottom. 3 sec up, 1 sec hold, 3 sec down. Movement quality — not max effort.',v:'pull up strict tempo technique'},
+      {n:'Push-up — full scapular control',s:'3×8',t:false,sc:'reps',c:'Protract fully at top. Retract on way down. Scapulae move with every rep.',v:'push up scapular control technique'},
+      {n:'Single-arm row — light',s:'3×10/side',t:false,sc:'weight_reps',c:'Light load. Full scapular retraction at top. Slow eccentric.',v:'single arm row scapular retraction'},
+      {n:'Pallof press',s:'3×10/side',t:false,sc:'reps',c:'Press out fully, hold 1 sec, return.',v:'Pallof press anti rotation core'},
+      {n:'Band pull-apart',s:'3×15',t:false,sc:'reps',c:'Arms straight. Pull band to chest. Squeeze shoulder blades.',v:'band pull apart shoulder health'},
+      {n:'Face pulls',s:'3×20',t:false,sc:'reps',c:'Every upper session. Every week. Forever.',v:'face pulls shoulder health rotator cuff'},
+    ]},
+    {name:'Tendon prep',ex:[
+      {n:'Wall sit isometric',s:'3×30–45 sec',t:true,d:40,sc:'time',c:'90°, back flat. Non-negotiable every session.',v:'wall sit isometric tendon loading'},
+      {n:'Iso split squat hold',s:'3×25 sec/side',t:true,d:25,sc:'time',c:'Hold at 90°. Hip flexor + patellar tendon.',v:'isometric split squat hold'},
+      {n:'Single-leg calf iso hold',s:'3×20 sec/side',t:true,d:20,sc:'time',c:'Rise to tiptoe. Hold 20 sec. Achilles loading.',v:'single leg calf raise isometric'},
+    ]},
+  ]},
+  b2a:{name:'Session A — Posterior chain + push',sub:'Hinge · split squat · glute · press · core · tendon',badge:'badge-purple',parts:[
+    {name:'Main work',ex:[
+      {n:'Romanian deadlift',s:'HSR: 3×12 → 4×6',t:false,sc:'weight_reps',c:'3-3 tempo. Hinge from hips. Add weight every 2 weeks when tempo is clean. Start 60–70kg.',v:'Romanian deadlift HSR form'},
+      {n:'Bulgarian split squat',s:'HSR/side · left extra set',t:false,sc:'weight_reps',c:'Left side extra set until asymmetry closes. 3-3 tempo. Start 12kg DBs.',v:'Bulgarian split squat dumbbell technique'},
+      {n:'Barbell hip thrust',s:'4×10 · 1 sec pause',t:false,sc:'weight_reps',c:'1 sec pause at top. Full glute contraction — not a bounce.',v:'barbell hip thrust form technique'},
+      {n:'DB press',s:'4×8',t:false,sc:'weight_reps',c:'Scapulae engaged. 3 sec eccentric. Start 18–22kg each.',v:'dumbbell press form athletic'},
+      {n:'Dead bug with band',s:'3×8/side',t:false,sc:'reps',c:'Band adds resistance. Lower back stays on floor.',v:'dead bug resistance band core'},
+      {n:'Wall sit — progressed',s:'3×60 sec',t:true,d:60,sc:'time',c:'60 sec now. Add plate when easy.',v:'wall sit weighted isometric'},
+    ]}
+  ]},
+  b2b:{name:'Session B — Squat + pull',sub:'Squat · calf · pull-up · row · core · shoulder',badge:'badge-purple',parts:[
+    {name:'Main work',ex:[
+      {n:'Back squat',s:'HSR: 3×12 → 4×6',t:false,sc:'weight_reps',c:'Full depth, neutral lower back. 3-3 tempo. Start 50–65kg.',v:'back squat form depth neutral spine'},
+      {n:'Standing calf raise',s:'HSR',t:false,sc:'weight_reps',c:'3-3 tempo. Full range. Achilles tendon loading.',v:'standing calf raise HSR tendon'},
+      {n:'Seated calf raise',s:'HSR',t:false,sc:'weight_reps',c:'Knee bent hits soleus. Both positions every session.',v:'seated calf raise soleus tendon'},
+      {n:'Weighted pull-up',s:'4×5–6',t:false,sc:'weight_reps',c:'Full dead-hang at bottom. No kipping. Add load — already at 8+ BW.',v:'weighted pull up technique'},
+      {n:'Single-arm row',s:'4×10/side',t:false,sc:'weight_reps',c:'Scapular retraction at top, every rep.',v:'single arm dumbbell row scapula'},
+      {n:'Pallof press',s:'3×10/side',t:false,sc:'reps',c:'Press out fully, hold 1 sec, return.',v:'Pallof press anti rotation core'},
+      {n:'Face pulls',s:'3×20 — forever',t:false,sc:'reps',c:'Every Session B. Every week. Forever.',v:'face pulls shoulder health rotator cuff'},
+    ]}
+  ]},
+  b2c:{name:'Session C — Carry + stability + rotation',sub:'Loaded carry · single-leg · rotation · balance',badge:'badge-purple',parts:[
+    {name:'Main work',ex:[
+      {n:'Farmer\'s carry',s:'4×40m',t:false,sc:'weight_reps',c:'~50% BW per hand. Don\'t let posture break. Start 32–36kg each.',v:'farmers carry technique athletic'},
+      {n:'Suitcase carry',s:'3×25m/side',t:false,sc:'weight_reps',c:'One side only. Anti-lateral flexion. Start 24–28kg.',v:'suitcase carry anti lateral flexion'},
+      {n:'Single-leg RDL',s:'3×8/side',t:false,sc:'weight_reps',c:'Balance + posterior chain. Left side extra set. Start 12–16kg.',v:'single leg RDL dumbbell balance'},
+      {n:'Med ball rotational throw',s:'3×8/side',t:false,sc:'weight_reps',c:'Rotate from hips. Max intent every throw. 6–8kg ball.',v:'med ball rotational throw wall power'},
+      {n:'Cable external rotation',s:'3×12/side',t:false,sc:'weight_reps',c:'3 sec eccentric. Rotator cuff longevity.',v:'cable external rotation rotator cuff'},
+      {n:'Single-leg balance — eyes closed',s:'3×30 sec/side',t:true,d:30,sc:'time',c:'Eyes closed. Left side extra set.',v:'single leg balance eyes closed proprioception'},
+    ]}
+  ]},
+  b3a:{name:'Session A — Lower power + posterior',sub:'Jump · sprint · hinge · explosive glute',badge:'badge-orange',parts:[
+    {name:'Power — always first',ex:[
+      {n:'Box jump',s:'4×4',t:false,sc:'reps',c:'Max height. Soft landing. Step down. Full 60–90 sec reset.',v:'box jump technique max height'},
+      {n:'Broad jump',s:'3×4',t:false,sc:'distance',c:'Max distance. Stick landing 2 sec. Log best distance.',v:'broad jump plyometric technique'},
+      {n:'Short sprint',s:'6×15m',t:false,sc:'none',c:'Maximal effort. 75–90 sec recovery. Pure speed.',v:'sprint acceleration technique'},
+    ]},
+    {name:'Maintenance',ex:[
+      {n:'RDL — maintenance',s:'2×6',t:false,sc:'weight_reps',c:'2 heavy sets. Keep posterior chain strong.',v:'Romanian deadlift maintenance'},
+      {n:'Explosive hip thrust',s:'3×8',t:false,sc:'weight_reps',c:'Drive up as fast as possible. Controlled eccentric.',v:'explosive hip thrust glute power'},
+    ]}
+  ]},
+  b3b:{name:'Session B — Upper power + pull',sub:'Upper power · rotational · maintenance',badge:'badge-orange',parts:[
+    {name:'Power — always first',ex:[
+      {n:'Plyo push-up',s:'4×5',t:false,sc:'reps',c:'Hands leave the floor. Full reset between reps.',v:'plyometric push up explosive'},
+      {n:'Med ball rotational slam',s:'3×5/side',t:false,sc:'weight_reps',c:'Full rotation, slam into floor. Max intent.',v:'med ball rotational slam power'},
+    ]},
+    {name:'Maintenance',ex:[
+      {n:'Weighted pull-up',s:'3×4–5',t:false,sc:'weight_reps',c:'Heavy, low reps. Maintain pulling strength.',v:'weighted pull up heavy maintenance'},
+      {n:'Back squat',s:'2×5',t:false,sc:'weight_reps',c:'2 heavy sets. Quality under load.',v:'back squat maintenance heavy'},
+      {n:'Pallof press rotation',s:'3×8/side',t:false,sc:'reps',c:'Rotate at end of each press.',v:'Pallof press rotation variation'},
+      {n:'Face pulls',s:'3×20 — forever',t:false,sc:'reps',c:'Every session. Non-negotiable.',v:'face pulls shoulder health'},
+    ]}
+  ]},
+  b3c:{name:'Session C — Agility + change of direction',sub:'Lateral power · COD · reactive sprint · carry',badge:'badge-orange',parts:[
+    {name:'Agility — always first',ex:[
+      {n:'Lateral bounds — stick landing',s:'4×5/side',t:false,sc:'distance',c:'Max lateral distance. Stick 2 sec. Log best.',v:'lateral bound skater jump deceleration'},
+      {n:'5-10-5 shuttle',s:'5×',t:false,sc:'time',c:'Time yourself every session. Your weekly athletic metric.',v:'5 10 5 shuttle drill agility'},
+      {n:'Depth drop to sprint',s:'4×4',t:false,sc:'reps',c:'Step off box, land, sprint 10m immediately.',v:'depth drop sprint reactive acceleration'},
+    ]},
+    {name:'Carry + stability',ex:[
+      {n:'Farmer\'s carry — heavy',s:'4×40m',t:false,sc:'weight_reps',c:'Heavier than block 2.',v:'farmers carry heavy athletic'},
+      {n:'Reactive single-leg stability',s:'3×8/side',t:false,sc:'reps',c:'Balance while catching and throwing a ball.',v:'single leg reactive balance stability'},
+    ]}
+  ]},
+};
+ 
+const BLOCK_GATES={
+  1:{
+    title:'Gate to Block 2',
+    desc:'Complete these before moving on',
+    sessionsNeeded:12,
+    checks:[
+      {key:'slsqL',label:'Single-leg squat — 5 clean reps left side',target:5,op:'gte'},
+      {key:'slsqR',label:'Single-leg squat — 5 clean reps right side',target:5,op:'gte'},
+      {key:'ktwL',label:'Knee-to-wall 10cm left',target:10,op:'gte'},
+      {key:'ktwR',label:'Knee-to-wall 10cm right',target:10,op:'gte'},
+      {key:'wallSit',label:'Wall sit 45 seconds',target:45,op:'gte'},
+    ]
+  },
+  2:{
+    title:'Gate to Block 3',
+    desc:'Complete these before moving on',
+    sessionsNeeded:24,
+    checks:[
+      {key:'squat',label:'Back squat 70kg clean reps',target:70,op:'gte'},
+      {key:'pullups',label:'Weighted pull-up +10kg × 5',target:15,op:'gte'},
+      {key:'broadJump',label:'Broad jump baseline set',target:1,op:'gte'},
+      {key:'wallSit',label:'Wall sit 60 seconds',target:60,op:'gte'},
+    ]
+  }
+};
+ 
+const MOBILITY={
+  morning:[
+    {n:'Hip CARs — left priority',d:'5–6 slow full circles each direction, each side',c:'Most important 3 min of your day. Left hip gets one extra round. Slow = effective.',v:'hip CARs morning routine'},
+    {n:'90/90 PAILs/RAILs — left focus',d:'1 min hold each side · PAILs 20 sec · RAILs 20 sec',c:'Left side gets double rounds. Contract INTO the stretch (PAILs), then pull deeper (RAILs).',t:true,d2:60,v:'90 90 hip PAILs RAILs morning'},
+    {n:'World\'s greatest stretch',d:'4 reps each side · slow',c:'Hip + thoracic + hamstring + shoulder. The most complete morning movement.',v:'worlds greatest stretch morning'},
+    {n:'Thoracic cat-cow + rotation',d:'8 full waves · 8 rotations each side',c:'Full spine wave, then rotate upper back open each side.',v:'thoracic cat cow rotation morning'},
+    {n:'Shoulder CARs',d:'5 slow full circles each direction, each side',c:'Full range without compensation. Rotator cuff joint health.',v:'shoulder CARs morning routine'},
+    {n:'Ankle circles + toe raises',d:'10 circles each direction · 15 toe raises · each side',c:'Wakes up ankle dorsiflexion before loading.',v:'ankle circles toe raises mobility'},
+    {n:'Deep squat hold',d:'30–45 sec',t:true,d2:35,c:'Full depth, heels flat, chest up. Hold and breathe. Consolidates all morning work.',v:'deep squat hold mobility'},
+  ],
+  evening:[
+    {n:'Couch stretch — hip flexor',d:'90 sec each side · left gets extra 30 sec',t:true,d2:90,c:'Best hip flexor release for a desk worker. Non-negotiable.',v:'couch stretch hip flexor release'},
+    {n:'Active hamstring stretch',d:'3×8 each side · 5 sec hold each rep',c:'Standing, lift leg straight, dorsiflex ankle. Active not passive.',v:'active hamstring stretch standing'},
+    {n:'Thoracic foam roller extension',d:'8–10 slow reps · pause on stiff segments',c:'Undo the desk. Most important evening release.',v:'thoracic foam roller extension mobility'},
+    {n:'Knee-to-wall ankle mobility',d:'2×10 each side',c:'Track your distance — this is a metric. Progress 1cm when clean.',v:'knee to wall ankle dorsiflexion evening'},
+    {n:'Glute-ham floor stretch',d:'60 sec each side',t:true,d2:60,c:'Figure-4 position. Targets piriformis and external rotators — directly addresses left hip.',v:'figure 4 piriformis stretch floor'},
+    {n:'Child\'s pose with lateral reach',d:'30 sec centre · 30 sec each side',t:true,d2:90,c:'Start in child\'s pose, walk hands to each side. Opens lat, thoracic, and hip simultaneously.',v:'childs pose lateral reach stretch'},
+    {n:'Thread the needle',d:'8 slow reps each side',c:'From all fours, thread arm under body. Best single exercise for thoracic rotation and shoulder mobility.',v:'thread the needle thoracic shoulder mobility'},
+    {n:'Wrist and forearm release',d:'60 sec each side',t:true,d2:60,c:'Extend wrist, other hand pulls fingers back. Tennis elbow prevention.',v:'wrist forearm stretch tennis prevention'},
+    {n:'Neck and upper trap release',d:'30 sec each side',t:true,d2:30,c:'Tilt ear to shoulder, gentle hand pressure, breathe. Release desk tension before sleep.',v:'neck upper trap stretch desk workers'},
+    {n:'Diaphragmatic breathing',d:'5 breaths · 4 sec in · 6 sec out',c:'Nose in, belly out. Activates recovery. End every evening session with this.',v:'diaphragmatic breathing recovery'},
+  ]
+};
+ 
+const WEEKLY_CHECKS=[
+  {id:'ktw',title:'Knee-to-wall test',inst:'Foot 8cm from wall. Drive knee over pinky toe without heel lifting. Measure each side.',fields:[{label:'Left (cm)',key:'ktwL',ph:'8'},{label:'Right (cm)',key:'ktwR',ph:'9'}],v:'knee to wall ankle test'},
+  {id:'9090',title:'90/90 hip test',inst:'Sit in 90/90. Rate how close your back knee gets to the floor — 1 (far) to 5 (floor easily).',fields:[{label:'Left IR (1–5)',key:'hip90L',ph:'3'},{label:'Right IR (1–5)',key:'hip90R',ph:'4'}],v:'90 90 hip mobility test'},
+  {id:'tt',title:'Toe touch test',inst:'Stand straight, legs straight. Reach toward the floor. How far are fingertips from the floor?',fields:[{label:'Distance from floor (cm)',key:'tt',ph:'30'}],v:'toe touch hamstring test'},
+  {id:'slsq',title:'Single-leg squat',inst:'Stand on one leg. Lower to half squat. How many clean reps without knee collapsing?',fields:[{label:'Left (clean reps)',key:'slsqL',ph:'5'},{label:'Right (clean reps)',key:'slsqR',ph:'6'}],v:'single leg squat test'},
+  {id:'pu',title:'Pull-ups',inst:'Dead hang. Chin over bar. How many clean reps? If weighted add the weight.',fields:[{label:'Reps (or total eg 8+10kg=18)',key:'pullups',ph:'8'}],v:'pull up test max reps'},
+  {id:'sq',title:'Back squat',inst:'Heaviest weight used this week with clean 3-3 tempo and full depth.',fields:[{label:'Weight (kg)',key:'squat',ph:'50'}],v:'back squat assessment'},
+  {id:'ws',title:'Wall sit hold',inst:'Sit at 90° against wall, back flat. Time how long you hold.',fields:[{label:'Hold time (seconds)',key:'wallSit',ph:'45'}],timed:true,v:'wall sit isometric test'},
+  {id:'bj',title:'Broad jump',inst:'Jump forward as far as possible. Hold landing 2 sec. Measure take-off to heels.',fields:[{label:'Distance (cm)',key:'broadJump',ph:'180'}],v:'broad jump test'},
+  {id:'notes',title:'How do you feel?',inst:'Rate this week and note what\'s improving, what\'s tight, what needs attention.',fields:[{label:'Rating (1–10)',key:'rating',ph:'7'},{label:'Notes',key:'notes',ph:'e.g. left hip more open, shoulders good...',ta:true}],v:null},
+];
+ 
+// ── STATE ─────────────────────────────────────────────────────────────────
+let S={
+  block:1,selSess:null,activeSess:null,exIdx:0,
+  doneEx:new Set(),doneSets:{},
+  sessionScores:{}, // exIdx -> {weight,reps,time,distance}
+  restTmr:null,exTmr:null,exRun:false,exDur:0,exRem:0,restRem:0,restDur:0,
+  metrics:[],mobLog:{},sessLog:[],
+  exerciseHistory:{}, // exerciseId -> [{date, weight, reps, time, distance}]
+  wcStep:0,wcData:{}
+};
 let vidQuery='';
-function save(){try{localStorage.setItem('beast_v2',JSON.stringify({block:S.block,metrics:S.metrics,mobLog:S.mobLog,sessLog:S.sessLog}));}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('beast_v2')||'{}');S.block=d.block||1;S.metrics=d.metrics||[];S.mobLog=d.mobLog||{};S.sessLog=d.sessLog||[];}catch(e){}renderHome();renderSessCards();renderMobility();}
-function goScreen(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');document.getElementById('content').scrollTop=0;}
-function renderHome(){const h=new Date().getHours();document.getElementById('greeting').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const today=new Date().toDateString();const ml=S.mobLog[today]||{};const now=new Date();const ws=new Date(now);ws.setDate(now.getDate()-now.getDay());const wk=(S.sessLog||[]).filter(s=>new Date(s.date)>=ws).length;document.getElementById('home-sub').textContent='Block '+S.block+' · '+wk+' session'+(wk!==1?'s':'')+' this week';document.getElementById('home-stats').innerHTML=`<div class="stat-card"><div class="stat-label">Sessions/week</div><div class="stat-val">${wk}</div></div><div class="stat-card"><div class="stat-label">Mobility today</div><div class="stat-val">${(ml.morning?1:0)+(ml.evening?1:0)}/2</div></div><div class="stat-card"><div class="stat-label">Total sessions</div><div class="stat-val">${(S.sessLog||[]).length}</div></div><div class="stat-card"><div class="stat-label">Entries logged</div><div class="stat-val">${S.metrics.length}</div></div>`;const next=getNextSession();document.getElementById('next-sess-wrap').innerHTML=`<div class="next-sess-card"><div class="next-label">Next session</div><div class="next-title">${next.name}</div><div class="next-sub">${next.sub}</div><button class="btn primary" onclick="launchSessionById('${next.id}',${next.block})">Start now</button></div>`;const lastCheck=S.metrics.length?new Date(S.metrics[S.metrics.length-1].date):null;const daysSince=lastCheck?Math.floor((new Date()-lastCheck)/(1000*60*60*24)):999;if(daysSince>=7||S.metrics.length===0){document.getElementById('weekly-check-wrap').innerHTML=`<div class="weekly-check-card"><div class="wc-label">${S.metrics.length===0?'Start here':'Weekly check-in due'}</div><div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px">${S.metrics.length===0?'Log your baseline':'Time to measure progress'}</div><div style="font-size:12px;color:var(--text2);margin-bottom:12px">${S.metrics.length===0?'Takes 5–10 minutes. These are the numbers you\'ll track.':'It\'s been '+daysSince+' days since your last check-in.'}</div><button class="btn sm" style="border-color:var(--purple);color:var(--purple)" onclick="goScreen('weekly',document.querySelectorAll('.nav-btn')[3]);initWeeklyCheck()">Start check-in</button></div>`;}else{document.getElementById('weekly-check-wrap').innerHTML=`<div class="card" style="margin-bottom:10px"><div class="card-title">Next check-in in ${7-daysSince} days</div><div class="card-sub">Last checked ${daysSince} day${daysSince!==1?'s':''} ago</div></div>`;}document.getElementById('mob-status').innerHTML=(ml.morning?'<span class="mob-chip done">Morning ✓</span>':'<span class="mob-chip pending">Morning</span>')+(ml.evening?'<span class="mob-chip done">Evening ✓</span>':'<span class="mob-chip pending">Evening</span>');}
-function getNextSession(){if(!(S.sessLog||[]).length)return{...SESSION_ORDER[0]};const lastId=S.sessLog[S.sessLog.length-1].sessionId;const blockSessions=SESSION_ORDER.filter(s=>s.block===S.block);const idx=blockSessions.findIndex(s=>s.id===lastId);if(idx===-1||idx===blockSessions.length-1)return{...blockSessions[0]};return{...blockSessions[idx+1]};}
+ 
+function save(){
+  try{localStorage.setItem('beast_v4',JSON.stringify({
+    block:S.block,metrics:S.metrics,mobLog:S.mobLog,sessLog:S.sessLog,exerciseHistory:S.exerciseHistory
+  }));}catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('beast_v4')||'{}');
+    S.block=d.block||1;S.metrics=d.metrics||[];S.mobLog=d.mobLog||{};
+    S.sessLog=d.sessLog||[];S.exerciseHistory=d.exerciseHistory||{};
+  }catch(e){}
+  renderHome();renderSessCards();renderMobility();
+}
+ 
+function goScreen(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('content').scrollTop=0;
+}
+ 
+// ── HOME ─────────────────────────────────────────────────────────────────
+function renderHome(){
+  const h=new Date().getHours();
+  document.getElementById('greeting').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const today=new Date().toDateString();const ml=S.mobLog[today]||{};
+  const now=new Date();const ws=new Date(now);ws.setDate(now.getDate()-now.getDay());
+  const wk=S.sessLog.filter(s=>new Date(s.date)>=ws).length;
+  const blockSessCount=S.sessLog.filter(s=>{const so=SESSION_ORDER.find(o=>o.id===s.sessionId);return so&&so.block===S.block;}).length;
+  document.getElementById('home-sub').textContent='Block '+S.block+' · '+wk+' session'+(wk!==1?'s':'')+' this week';
+  document.getElementById('home-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Sessions/week</div><div class="stat-val">${wk}</div></div>
+    <div class="stat-card"><div class="stat-label">Mobility today</div><div class="stat-val">${(ml.morning?1:0)+(ml.evening?1:0)}/2</div></div>
+    <div class="stat-card"><div class="stat-label">Block ${S.block} sessions</div><div class="stat-val">${blockSessCount}</div></div>
+    <div class="stat-card"><div class="stat-label">Check-ins</div><div class="stat-val">${S.metrics.length}</div></div>`;
+ 
+  const next=getNextSession();
+  document.getElementById('next-sess-wrap').innerHTML=`
+    <div class="next-sess-card">
+      <div class="next-label">Next session</div>
+      <div style="font-size:17px;font-weight:600;color:var(--text);margin-bottom:3px">${next.name}</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:12px">${next.sub}</div>
+      <button class="btn primary" onclick="launchSessionById('${next.id}',${next.block})">Start now</button>
+    </div>`;
+ 
+  // Block progress + gate check
+  if(S.block<3){
+    const gate=BLOCK_GATES[S.block];
+    const latest=S.metrics[S.metrics.length-1]||{};
+    const gateResults=gate.checks.map(c=>{
+      const val=parseFloat(latest[c.key]);
+      const pass=!isNaN(val)&&(c.op==='gte'?val>=c.target:val<=c.target);
+      return{...c,pass,val};
+    });
+    const allPass=gateResults.every(g=>g.pass);
+    const needed=gate.sessionsNeeded;
+    const blockSess=S.sessLog.filter(s=>{const so=SESSION_ORDER.find(o=>o.id===s.sessionId);return so&&so.block===S.block;}).length;
+    const pct=Math.min(100,Math.round((blockSess/needed)*100));
+ 
+    document.getElementById('block-progress-wrap').innerHTML=`
+      <div class="block-progress-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div><div style="font-size:14px;font-weight:600;color:var(--text)">${gate.title}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">${blockSess}/${needed} sessions · ${pct}% complete</div></div>
+          ${allPass&&blockSess>=needed?`<button class="btn sm primary" onclick="advanceBlock()">Move to Block ${S.block+1}</button>`:`<span class="badge ${S.block===1?'badge-green':'badge-purple'}">Block ${S.block}</span>`}
+        </div>
+        <div class="timer-bar" style="margin-bottom:12px"><div class="timer-fill" style="width:${pct}%;transition:width 0.5s"></div></div>
+        ${gateResults.map(g=>`
+          <div class="gate-item">
+            <div class="gate-check ${g.pass?'pass':'fail'}">${g.pass?'✓':'·'}</div>
+            <div><div class="gate-text">${g.label}</div>${g.val?`<div class="gate-sub">Current: ${g.val}</div>`:''}</div>
+          </div>`).join('')}
+      </div>`;
+  }else{
+    document.getElementById('block-progress-wrap').innerHTML=`<div class="card" style="margin-bottom:10px"><div class="card-title">Block 3 — ongoing</div><div class="card-sub">Train like an athlete. No end date.</div></div>`;
+  }
+ 
+  const lastCheck=S.metrics.length?new Date(S.metrics[S.metrics.length-1].date):null;
+  const daysSince=lastCheck?Math.floor((new Date()-lastCheck)/(1000*60*60*24)):999;
+  if(daysSince>=7||S.metrics.length===0){
+    document.getElementById('weekly-check-wrap').innerHTML=`
+      <div class="weekly-check-card">
+        <div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--purple);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">${S.metrics.length===0?'Start here':'Weekly check-in due'}</div>
+        <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px">${S.metrics.length===0?'Log your baseline':'Time to measure progress'}</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">${S.metrics.length===0?'Takes 5–10 min. The numbers you\'ll track all program.':'It\'s been '+daysSince+' days since your last check-in.'}</div>
+        <button class="btn sm" style="border-color:var(--purple);color:var(--purple)" onclick="goScreen('weekly',document.querySelectorAll('.nav-btn')[3]);initWeeklyCheck()">Start check-in</button>
+      </div>`;
+  }else{
+    document.getElementById('weekly-check-wrap').innerHTML=`<div class="card" style="margin-bottom:10px"><div class="card-title">Next check-in in ${7-daysSince} day${7-daysSince!==1?'s':''}</div><div class="card-sub">Last checked ${daysSince} day${daysSince!==1?'s':''} ago</div></div>`;
+  }
+ 
+  document.getElementById('mob-status').innerHTML=
+    (ml.morning?'<span class="mob-chip done">Morning ✓</span>':'<span class="mob-chip pending">Morning</span>')+
+    (ml.evening?'<span class="mob-chip done">Evening ✓</span>':'<span class="mob-chip pending">Evening</span>');
+}
+ 
+function advanceBlock(){
+  if(S.block<3){S.block++;save();renderHome();renderSessCards();alert('Welcome to Block '+(S.block)+'! 🔥');}}
+ 
+function getNextSession(){
+  if(!S.sessLog.length)return{...SESSION_ORDER[0]};
+  const blockSess=SESSION_ORDER.filter(s=>s.block===S.block);
+  const lastInBlock=S.sessLog.filter(s=>blockSess.find(b=>b.id===s.sessionId));
+  if(!lastInBlock.length)return{...blockSess[0]};
+  const lastId=lastInBlock[lastInBlock.length-1].sessionId;
+  const idx=blockSess.findIndex(s=>s.id===lastId);
+  if(idx===-1||idx===blockSess.length-1)return{...blockSess[0]};
+  return{...blockSess[idx+1]};
+}
+ 
+// ── SESSION ─────────────────────────────────────────────────────────────────
 function getExs(sess){const a=[];sess.parts.forEach(p=>p.ex.forEach(e=>a.push({...e,part:p.name})));return a;}
-function selBlock(n,btn){S.block=n;S.selSess=null;document.querySelectorAll('.block-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSessCards();save();}
-function renderSessCards(){const c=document.getElementById('sess-cards');c.innerHTML='';const sessions=SESSION_ORDER.filter(s=>s.block===S.block);sessions.forEach(s=>{const d=document.createElement('div');d.className='sess-card'+(S.selSess&&S.selSess.id===s.id?' selected':'');d.innerHTML=`<div class="sess-card-title">${s.name}</div><div class="sess-card-sub">${s.sub}</div>`;d.onclick=()=>{S.selSess=s;document.querySelectorAll('.sess-card').forEach(c=>c.classList.remove('selected'));d.classList.add('selected');};c.appendChild(d);});if(!S.selSess&&sessions.length){S.selSess=sessions[0];c.firstChild&&c.firstChild.classList.add('selected');}}
+ 
+function selBlock(n,btn){
+  S.block=n;S.selSess=null;
+  document.querySelectorAll('.block-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  renderSessCards();save();
+}
+ 
+function renderSessCards(){
+  const c=document.getElementById('sess-cards');c.innerHTML='';
+  const sessions=SESSION_ORDER.filter(s=>s.block===S.block);
+  sessions.forEach(s=>{
+    const d=document.createElement('div');d.className='sess-card'+(S.selSess&&S.selSess.id===s.id?' selected':'');
+    d.innerHTML=`<div class="sess-card-title">${s.name}</div><div class="sess-card-sub">${s.sub}</div>`;
+    d.onclick=()=>{S.selSess=s;document.querySelectorAll('.sess-card').forEach(c=>c.classList.remove('selected'));d.classList.add('selected');};
+    c.appendChild(d);
+  });
+  if(!S.selSess&&sessions.length){S.selSess=sessions[0];c.firstChild&&c.firstChild.classList.add('selected');}
+  // sync block buttons
+  document.querySelectorAll('.block-btn').forEach((b,i)=>{b.classList.toggle('active',i+1===S.block);});
+}
+ 
 function beginSess(){if(S.selSess)launchSessionById(S.selSess.id,S.selSess.block);}
-function launchSessionById(id,block){const sessData=DB[id];if(!sessData)return;S.block=block;S.activeSess={...sessData,id};S.exIdx=0;S.doneEx=new Set();S.doneSets={};document.getElementById('sel-view').style.display='none';document.getElementById('active-view').style.display='block';document.getElementById('sess-title').textContent=sessData.name;document.getElementById('sess-sub').textContent=sessData.sub;goScreen('session',document.querySelectorAll('.nav-btn')[1]);renderExList();renderActiveEx();}
-function renderExList(){const list=document.getElementById('ex-list');list.innerHTML='';getExs(S.activeSess).forEach((ex,i)=>{const d=document.createElement('div');d.className='ex-item'+(S.doneEx.has(i)?' done-ex':'')+(i===S.exIdx?' active-ex':'');d.innerHTML=`<div class="ex-n">${ex.n}</div><div class="ex-d">${ex.part} · ${ex.s}</div>`;d.onclick=()=>{S.exIdx=i;renderActiveEx();renderExList();};list.appendChild(d);});}
-function renderActiveEx(){const exs=getExs(S.activeSess);if(!exs.length)return;const ex=exs[S.exIdx];clearTimers();document.getElementById('ae-name').textContent=ex.n;document.getElementById('ae-sets').textContent=ex.s;document.getElementById('ae-cue').textContent=ex.c;vidQuery=ex.v||ex.n;document.getElementById('vid-label').textContent='Watch "'+ex.n.substring(0,22)+(ex.n.length>22?'...':'')+'" on YouTube';const ts=document.getElementById('timed-sec');if(ex.t){ts.style.display='block';S.exDur=ex.d;S.exRem=ex.d;S.exRun=false;document.getElementById('ex-btn').textContent='Start';updateExDisp();}else ts.style.display='none';const dots=document.getElementById('set-dots');dots.innerHTML='';const sc=parseSets(ex.s);if(!S.doneSets[S.exIdx])S.doneSets[S.exIdx]=0;for(let i=0;i<sc;i++){const dot=document.createElement('div');dot.className='set-dot'+(i<S.doneSets[S.exIdx]?' done':'');dot.textContent=i+1;const idx=i;dot.onclick=()=>{S.doneSets[S.exIdx]=idx+1;renderActiveEx();if(idx+1>=sc){S.doneEx.add(S.exIdx);renderExList();}};dots.appendChild(dot);}}
+ 
+function launchSessionById(id,block){
+  const sessData=DB[id];if(!sessData)return;
+  S.block=block;S.activeSess={...sessData,id};S.exIdx=0;
+  S.doneEx=new Set();S.doneSets={};S.sessionScores={};
+  document.getElementById('sel-view').style.display='none';
+  document.getElementById('active-view').style.display='block';
+  document.getElementById('sess-title').textContent=sessData.name;
+  document.getElementById('sess-sub').textContent=sessData.sub;
+  goScreen('session',document.querySelectorAll('.nav-btn')[1]);
+  renderExList();renderActiveEx();
+}
+ 
+function renderExList(){
+  const list=document.getElementById('ex-list');list.innerHTML='';
+  let lastPart='';
+  getExs(S.activeSess).forEach((ex,i)=>{
+    if(ex.part!==lastPart){const pl=document.createElement('div');pl.className='part-label';pl.textContent=ex.part;list.appendChild(pl);lastPart=ex.part;}
+    const d=document.createElement('div');
+    d.className='ex-item'+(S.doneEx.has(i)?' done-ex':'')+(i===S.exIdx?' active-ex':'');
+    d.innerHTML=`<div class="ex-n">${ex.n}</div><div class="ex-d">${ex.s}</div>`;
+    d.onclick=()=>{S.exIdx=i;renderActiveEx();renderExList();};
+    list.appendChild(d);
+  });
+}
+ 
+function getExKey(ex){return(S.activeSess.id+'_'+ex.n).replace(/\s+/g,'_').toLowerCase();}
+ 
+function renderActiveEx(){
+  const exs=getExs(S.activeSess);if(!exs.length)return;
+  const ex=exs[S.exIdx];clearTimers();
+  document.getElementById('ae-name').textContent=ex.n;
+  document.getElementById('ae-sets').textContent=ex.s;
+  document.getElementById('ae-cue').textContent=ex.c;
+  vidQuery=ex.v||ex.n;
+  document.getElementById('vid-label').textContent='Watch "'+ex.n.substring(0,22)+(ex.n.length>22?'...':'')+'"';
+ 
+  // Timer
+  const ts=document.getElementById('timed-sec');
+  if(ex.t){
+    ts.style.display='block';S.exDur=ex.d;S.exRem=ex.d;S.exRun=false;
+    document.getElementById('ex-btn').textContent='Start';
+    document.getElementById('ex-disp').classList.remove('alert');
+    document.getElementById('ex-bar').classList.remove('alert');
+    updateExDisp();
+  }else ts.style.display='none';
+ 
+  // Score box
+  const exKey=getExKey(ex);
+  const hist=S.exerciseHistory[exKey]||[];
+  const prev=hist[hist.length-1];
+  const cur=S.sessionScores[S.exIdx]||{};
+  const sb=document.getElementById('score-box');
+  const sp=document.getElementById('score-prev');
+ 
+  if(ex.sc==='none'){
+    sb.style.display='none';
+  }else{
+    sb.style.display='block';
+    const sr=document.getElementById('score-row');sr.innerHTML='';
+    if(ex.sc==='weight_reps'){
+      sr.innerHTML=`<input class="score-input" type="number" id="sc-weight" placeholder="kg" value="${cur.weight||''}" onchange="saveScore()"><span class="score-unit">kg</span><input class="score-input" type="number" id="sc-reps" placeholder="reps" value="${cur.reps||''}" onchange="saveScore()"><span class="score-unit">reps</span>`;
+      sp.textContent=prev?`Last: ${prev.weight||'?'}kg × ${prev.reps||'?'}`:'No previous data';
+    }else if(ex.sc==='reps'){
+      sr.innerHTML=`<input class="score-input" type="number" id="sc-reps" placeholder="reps" value="${cur.reps||''}" onchange="saveScore()"><span class="score-unit">reps</span>`;
+      sp.textContent=prev?`Last: ${prev.reps||'?'} reps`:'No previous data';
+    }else if(ex.sc==='time'){
+      sr.innerHTML=`<input class="score-input" type="number" id="sc-time" placeholder="sec" value="${cur.time||''}" onchange="saveScore()"><span class="score-unit">seconds</span>`;
+      sp.textContent=prev?`Last: ${prev.time||'?'}s`:'No previous data';
+    }else if(ex.sc==='distance'){
+      sr.innerHTML=`<input class="score-input" type="number" id="sc-dist" placeholder="cm/m" value="${cur.distance||''}" onchange="saveScore()"><span class="score-unit">cm</span>`;
+      sp.textContent=prev?`Last: ${prev.distance||'?'}cm`:'No previous data';
+    }
+  }
+ 
+  // Set dots
+  const dots=document.getElementById('set-dots');dots.innerHTML='';
+  const sc=parseSets(ex.s);if(!S.doneSets[S.exIdx])S.doneSets[S.exIdx]=0;
+  for(let i=0;i<sc;i++){
+    const dot=document.createElement('div');dot.className='set-dot'+(i<S.doneSets[S.exIdx]?' done':'');
+    dot.textContent=i+1;const idx=i;
+    dot.onclick=()=>{S.doneSets[S.exIdx]=idx+1;renderActiveEx();if(idx+1>=sc){S.doneEx.add(S.exIdx);renderExList();}};
+    dots.appendChild(dot);
+  }
+}
+ 
+function saveScore(){
+  const ex=getExs(S.activeSess)[S.exIdx];
+  const score={date:new Date().toISOString()};
+  const w=document.getElementById('sc-weight');if(w&&w.value)score.weight=parseFloat(w.value);
+  const r=document.getElementById('sc-reps');if(r&&r.value)score.reps=parseFloat(r.value);
+  const ti=document.getElementById('sc-time');if(ti&&ti.value)score.time=parseFloat(ti.value);
+  const dist=document.getElementById('sc-dist');if(dist&&dist.value)score.distance=parseFloat(dist.value);
+  S.sessionScores[S.exIdx]=score;
+  const exKey=getExKey(ex);
+  if(!S.exerciseHistory[exKey])S.exerciseHistory[exKey]=[];
+  // update or push
+  const todayEntry=S.exerciseHistory[exKey].find(e=>new Date(e.date).toDateString()===new Date().toDateString());
+  if(todayEntry){Object.assign(todayEntry,score);}else{S.exerciseHistory[exKey].push(score);}
+}
+ 
 function parseSets(s){const m=s.match(/(\d+)×/);if(m)return parseInt(m[1]);if(s.includes('HSR'))return 4;return 3;}
 function openVid(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(vidQuery),'_blank');}
 function nextEx(){const exs=getExs(S.activeSess);if(S.exIdx<exs.length-1){S.doneEx.add(S.exIdx);S.exIdx++;renderActiveEx();renderExList();startRest(120);}}
 function prevEx(){if(S.exIdx>0){S.exIdx--;renderActiveEx();renderExList();}}
-function startRest(sec){clearTimers();S.restDur=sec;S.restRem=sec;document.getElementById('rest-box').style.display='block';updateRestDisp();S.restTmr=setInterval(()=>{S.restRem--;updateRestDisp();if(S.restRem<=0){clearInterval(S.restTmr);document.getElementById('rest-box').style.display='none';}},1000);}
-function updateRestDisp(){const m=Math.floor(S.restRem/60),s=S.restRem%60;document.getElementById('rest-disp').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('rest-bar').style.width=Math.round((S.restRem/S.restDur)*100)+'%';}
+ 
+function startRest(sec){
+  clearTimers();S.restDur=sec;S.restRem=sec;
+  document.getElementById('rest-box').style.display='block';updateRestDisp();
+  S.restTmr=setInterval(()=>{
+    S.restRem--;updateRestDisp();
+    if(S.restRem===10)alarmWarning();
+    if(S.restRem<=0){clearInterval(S.restTmr);document.getElementById('rest-box').style.display='none';alarmDone();}
+  },1000);
+}
+function updateRestDisp(){
+  const m=Math.floor(S.restRem/60),s=S.restRem%60;
+  document.getElementById('rest-disp').textContent=m+':'+String(s).padStart(2,'0');
+  document.getElementById('rest-bar').style.width=Math.round((S.restRem/S.restDur)*100)+'%';
+  if(S.restRem<=10){document.getElementById('rest-disp').classList.add('alert');document.getElementById('rest-bar').classList.add('alert');}
+  else{document.getElementById('rest-disp').classList.remove('alert');document.getElementById('rest-bar').classList.remove('alert');}
+}
 function skipRest(){clearInterval(S.restTmr);document.getElementById('rest-box').style.display='none';}
 function addRest(s){S.restRem+=s;updateRestDisp();}
-function toggleEx(){if(S.exRun){clearInterval(S.exTmr);S.exRun=false;document.getElementById('ex-btn').textContent='Resume';}else{S.exRun=true;document.getElementById('ex-btn').textContent='Pause';S.exTmr=setInterval(()=>{S.exRem--;updateExDisp();if(S.exRem<=0){clearInterval(S.exTmr);S.exRun=false;document.getElementById('ex-btn').textContent='Done';}},1000);}}
-function resetEx(){clearInterval(S.exTmr);S.exRun=false;S.exRem=S.exDur;document.getElementById('ex-btn').textContent='Start';updateExDisp();}
-function updateExDisp(){const m=Math.floor(S.exRem/60),s=S.exRem%60;document.getElementById('ex-disp').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('ex-bar').style.width=Math.round((S.exRem/S.exDur)*100)+'%';}
+ 
+function toggleEx(){
+  if(S.exRun){clearInterval(S.exTmr);S.exRun=false;document.getElementById('ex-btn').textContent='Resume';}
+  else{
+    S.exRun=true;document.getElementById('ex-btn').textContent='Pause';
+    S.exTmr=setInterval(()=>{
+      S.exRem--;updateExDisp();
+      if(S.exRem===5)alarmWarning();
+      if(S.exRem<=0){clearInterval(S.exTmr);S.exRun=false;document.getElementById('ex-btn').textContent='Done';alarmDone();}
+    },1000);
+  }
+}
+function resetEx(){
+  clearInterval(S.exTmr);S.exRun=false;S.exRem=S.exDur;
+  document.getElementById('ex-btn').textContent='Start';
+  document.getElementById('ex-disp').classList.remove('alert');
+  document.getElementById('ex-bar').classList.remove('alert');
+  updateExDisp();
+}
+function updateExDisp(){
+  const m=Math.floor(S.exRem/60),s=S.exRem%60;
+  document.getElementById('ex-disp').textContent=m+':'+String(s).padStart(2,'0');
+  document.getElementById('ex-bar').style.width=Math.round((S.exRem/S.exDur)*100)+'%';
+  if(S.exRem<=5&&S.exRem>0){document.getElementById('ex-disp').classList.add('alert');document.getElementById('ex-bar').classList.add('alert');}
+}
 function clearTimers(){clearInterval(S.restTmr);clearInterval(S.exTmr);S.exRun=false;}
-function endSess(){clearTimers();if(!S.sessLog)S.sessLog=[];S.sessLog.push({date:new Date().toISOString(),sessionId:S.activeSess.id,session:S.activeSess.name,done:S.doneEx.size,total:getExs(S.activeSess).length});save();document.getElementById('active-view').style.display='none';document.getElementById('sel-view').style.display='block';S.activeSess=null;renderSessCards();renderHome();}
-function showMobTab(tab){document.getElementById('mob-morning').style.display=tab==='morning'?'block':'none';document.getElementById('mob-evening').style.display=tab==='evening'?'block':'none';document.getElementById('mob-tab-m').style.cssText=tab==='morning'?'border-color:var(--accent);color:var(--accent)':'';document.getElementById('mob-tab-e').style.cssText=tab==='evening'?'border-color:var(--accent);color:var(--accent)':'';}
-function renderMobility(){['morning','evening'].forEach(type=>{const list=document.getElementById('mob-'+type+'-list');list.innerHTML='';MOBILITY[type].forEach(ex=>{const d=document.createElement('div');d.className='mob-item';d.innerHTML=`<div class="mob-name">${ex.n}</div><div class="mob-detail">${ex.d}</div><div class="mob-cue">${ex.c}</div>${ex.v?`<div style="margin-top:8px"><span class="video-link" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${ex.v}'),'_blank')">▶ Watch on YouTube</span></div>`:''}`;list.appendChild(d);});});}
-function logMob(type){const today=new Date().toDateString();if(!S.mobLog[today])S.mobLog[today]={};S.mobLog[today][type]=true;save();renderHome();alert(type==='morning'?'Morning mobility logged! ✓':'Evening mobility logged! ✓');}
+ 
+function endSess(){
+  clearTimers();
+  // save all scores
+  getExs(S.activeSess).forEach((ex,i)=>{
+    if(S.sessionScores[i]){const exKey=getExKey(ex);if(!S.exerciseHistory[exKey])S.exerciseHistory[exKey]=[];const existing=S.exerciseHistory[exKey].find(e=>new Date(e.date).toDateString()===new Date().toDateString());if(!existing)S.exerciseHistory[exKey].push(S.sessionScores[i]);}
+  });
+  S.sessLog.push({date:new Date().toISOString(),sessionId:S.activeSess.id,session:S.activeSess.name,done:S.doneEx.size,total:getExs(S.activeSess).length});
+  save();
+  document.getElementById('active-view').style.display='none';
+  document.getElementById('sel-view').style.display='block';
+  S.activeSess=null;renderSessCards();renderHome();
+}
+ 
+// ── MOBILITY ─────────────────────────────────────────────────────────────────
+function showMobTab(tab){
+  document.getElementById('mob-morning').style.display=tab==='morning'?'block':'none';
+  document.getElementById('mob-evening').style.display=tab==='evening'?'block':'none';
+  document.getElementById('mob-tab-m').style.cssText=tab==='morning'?'border-color:var(--accent);color:var(--accent)':'';
+  document.getElementById('mob-tab-e').style.cssText=tab==='evening'?'border-color:var(--accent);color:var(--accent)':'';
+}
+ 
+function renderMobility(){
+  ['morning','evening'].forEach(type=>{
+    const list=document.getElementById('mob-'+type+'-list');list.innerHTML='';
+    MOBILITY[type].forEach(ex=>{
+      const d=document.createElement('div');d.className='mob-item';
+      d.innerHTML=`<div class="mob-name">${ex.n}</div><div class="mob-detail">${ex.d}</div><div class="mob-cue">${ex.c}</div>${ex.v?`<div style="margin-top:8px"><span class="video-link" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${ex.v}'),'_blank')">▶ Watch</span></div>`:''}`;
+      list.appendChild(d);
+    });
+  });
+}
+ 
+function logMob(type){
+  const today=new Date().toDateString();if(!S.mobLog[today])S.mobLog[today]={};
+  S.mobLog[today][type]=true;save();renderHome();
+  alert(type==='morning'?'Morning mobility logged ✓':'Evening mobility logged ✓');
+}
+ 
+// ── WEEKLY CHECK-IN ─────────────────────────────────────────────────────────────────
 function initWeeklyCheck(){S.wcStep=0;S.wcData={};renderWCStep();}
-function renderWCStep(){const steps=WEEKLY_CHECKS;const pct=Math.round((S.wcStep/steps.length)*100);document.getElementById('wc-progress').style.width=pct+'%';document.getElementById('wc-sub').textContent='Step '+(S.wcStep+1)+' of '+steps.length;if(S.wcStep>=steps.length){const entry={date:new Date().toISOString(),...S.wcData};S.metrics.push(entry);save();document.getElementById('wc-content').innerHTML=`<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:40px;margin-bottom:12px">✓</div><div style="font-size:20px;font-weight:600;color:var(--text);margin-bottom:8px">Check-in saved</div><div style="font-size:13px;color:var(--text2);margin-bottom:20px">Great work. Your progress has been recorded.</div><button class="btn primary" onclick="goScreen('progress',document.querySelectorAll('.nav-btn')[4]);renderProg()">View progress</button></div>`;document.getElementById('wc-progress').style.width='100%';document.getElementById('wc-sub').textContent='Complete';renderHome();return;}const step=steps[S.wcStep];let fieldsHTML=step.fields.map(f=>`<div style="margin-bottom:10px"><div style="font-size:12px;color:var(--text2);margin-bottom:4px">${f.label}</div>${f.ta?`<textarea class="check-input" id="wc-${f.key}" placeholder="${f.ph}"></textarea>`:`<input class="check-input" type="${f.key==='notes'||f.key==='rating'?'text':'number'}" id="wc-${f.key}" placeholder="${f.ph}">`}</div>`).join('');let timerHTML='';if(step.timed){timerHTML=`<div style="margin-bottom:12px"><div style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em">Timer</div><div class="timer-big" id="wc-timer">0:00</div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px"><button class="btn sm primary" onclick="toggleWCTimer()" id="wc-timer-btn">Start</button><button class="btn sm" onclick="resetWCTimer()">Reset</button></div></div>`;}document.getElementById('wc-content').innerHTML=`<div class="check-step"><div class="check-step-num">Test ${S.wcStep+1} of ${steps.length}</div><div class="check-step-title">${step.title}</div><div class="check-step-inst">${step.inst}</div>${step.v?`<div style="margin-bottom:12px"><span class="video-link" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${step.v}'),'_blank')">▶ See how to do this test</span></div>`:''}${timerHTML}${fieldsHTML}<div style="display:flex;gap:8px;margin-top:4px">${S.wcStep>0?`<button class="btn ghost" onclick="wcBack()">Back</button>`:''}  <button class="btn primary" style="flex:1" onclick="wcNext()">Next</button></div></div>`;step.fields.forEach(f=>{if(S.wcData[f.key]!==undefined){const el=document.getElementById('wc-'+f.key);if(el)el.value=S.wcData[f.key];}});}
+ 
+function renderWCStep(){
+  const steps=WEEKLY_CHECKS;
+  document.getElementById('wc-progress').style.width=Math.round((S.wcStep/steps.length)*100)+'%';
+  document.getElementById('wc-sub').textContent='Step '+(S.wcStep+1)+' of '+steps.length;
+  if(S.wcStep>=steps.length){
+    const entry={date:new Date().toISOString(),...S.wcData};
+    S.metrics.push(entry);save();
+    document.getElementById('wc-content').innerHTML=`<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:40px;margin-bottom:12px">✓</div><div style="font-size:20px;font-weight:600;color:var(--text);margin-bottom:8px">Check-in saved</div><div style="font-size:13px;color:var(--text2);margin-bottom:20px">Your progress has been recorded.</div><button class="btn primary" onclick="goScreen('progress',document.querySelectorAll('.nav-btn')[4]);renderProg()">View progress</button></div>`;
+    document.getElementById('wc-progress').style.width='100%';
+    document.getElementById('wc-sub').textContent='Complete';
+    renderHome();return;
+  }
+  const step=steps[S.wcStep];
+  let timerHTML=step.timed?`<div style="margin-bottom:12px"><div class="timer-big" id="wc-timer">0:00</div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px"><button class="btn sm primary" onclick="toggleWCTimer()" id="wc-timer-btn">Start</button><button class="btn sm" onclick="resetWCTimer()">Reset</button></div></div>`:'';
+  let fieldsHTML=step.fields.map(f=>`<div style="margin-bottom:10px"><div style="font-size:12px;color:var(--text2);margin-bottom:4px">${f.label}</div>${f.ta?`<textarea class="check-input" id="wc-${f.key}" placeholder="${f.ph}"></textarea>`:`<input class="check-input" type="number" id="wc-${f.key}" placeholder="${f.ph}">`}</div>`).join('');
+  document.getElementById('wc-content').innerHTML=`<div class="check-step"><div class="check-step-num">Test ${S.wcStep+1} of ${steps.length}</div><div class="check-step-title">${step.title}</div><div class="check-step-inst">${step.inst}</div>${step.v?`<div style="margin-bottom:12px"><span class="video-link" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${step.v}'),'_blank')">▶ See how to do this test</span></div>`:''} ${timerHTML}${fieldsHTML}<div style="display:flex;gap:8px;margin-top:4px">${S.wcStep>0?`<button class="btn ghost" onclick="wcBack()">Back</button>`:''}<button class="btn primary" style="flex:1" onclick="wcNext()">Next</button></div></div>`;
+  step.fields.forEach(f=>{if(S.wcData[f.key]!==undefined){const el=document.getElementById('wc-'+f.key);if(el)el.value=S.wcData[f.key];}});
+}
+ 
 let wcTimerInt=null,wcTimerSec=0,wcTimerRunning=false;
-function toggleWCTimer(){if(wcTimerRunning){clearInterval(wcTimerInt);wcTimerRunning=false;document.getElementById('wc-timer-btn').textContent='Resume';}else{wcTimerRunning=true;document.getElementById('wc-timer-btn').textContent='Pause';wcTimerInt=setInterval(()=>{wcTimerSec++;const m=Math.floor(wcTimerSec/60),s=wcTimerSec%60;document.getElementById('wc-timer').textContent=m+':'+String(s).padStart(2,'0');},1000);}}
+function toggleWCTimer(){
+  if(wcTimerRunning){clearInterval(wcTimerInt);wcTimerRunning=false;document.getElementById('wc-timer-btn').textContent='Resume';}
+  else{wcTimerRunning=true;document.getElementById('wc-timer-btn').textContent='Pause';
+    wcTimerInt=setInterval(()=>{wcTimerSec++;const m=Math.floor(wcTimerSec/60),s=wcTimerSec%60;document.getElementById('wc-timer').textContent=m+':'+String(s).padStart(2,'0');},1000);}
+}
 function resetWCTimer(){clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;const el=document.getElementById('wc-timer');if(el)el.textContent='0:00';const btn=document.getElementById('wc-timer-btn');if(btn)btn.textContent='Start';}
-function wcNext(){const step=WEEKLY_CHECKS[S.wcStep];step.fields.forEach(f=>{const el=document.getElementById('wc-'+f.key);if(el&&el.value)S.wcData[f.key]=f.ta?el.value:parseFloat(el.value)||el.value;});if(step.timed&&wcTimerSec>0){S.wcData[step.id+'_time']=wcTimerSec;}clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;S.wcStep++;renderWCStep();}
+function wcNext(){const step=WEEKLY_CHECKS[S.wcStep];step.fields.forEach(f=>{const el=document.getElementById('wc-'+f.key);if(el&&el.value)S.wcData[f.key]=f.ta?el.value:parseFloat(el.value)||el.value;});if(step.timed&&wcTimerSec>0)S.wcData[step.id+'_time']=wcTimerSec;clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;S.wcStep++;renderWCStep();}
 function wcBack(){clearInterval(wcTimerInt);wcTimerRunning=false;wcTimerSec=0;S.wcStep--;renderWCStep();}
-function renderProg(){const ms=S.metrics;const l=ms[ms.length-1];document.getElementById('prog-stats').innerHTML=ms.length===0?`<div style="font-size:13px;color:var(--text2);grid-column:1/-1">No check-ins yet. Do your first weekly check-in to start tracking.</div>`:`<div class="stat-card"><div class="stat-label">Check-ins</div><div class="stat-val">${ms.length}</div></div><div class="stat-card"><div class="stat-label">Pull-ups</div><div class="stat-val">${l.pullups||'—'}</div></div><div class="stat-card"><div class="stat-label">Squat</div><div class="stat-val">${l.squat?l.squat+'kg':'—'}</div></div><div class="stat-card"><div class="stat-label">KTW left</div><div class="stat-val">${l.ktwL?l.ktwL+'cm':'—'}</div></div>`;function chart(container,label,data,unit){const vals=data.filter(v=>v!=null&&!isNaN(v));if(!vals.length){container.innerHTML+=`<div style="font-size:12px;color:var(--text3);margin-bottom:10px">${label}: no data yet</div>`;return;}const max=Math.max(...vals),min=Math.min(...vals),range=max-min||1;let h=`<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">${label}</div><div class="chart-bars">`;data.forEach((v,i)=>{const ht=v!=null?Math.round(((v-min)/range)*60+16):4;const isLast=i===data.length-1;h+=`<div class="chart-col"><div class="chart-bar-val">${v!=null?v+unit:''}</div><div class="chart-bar-fill${isLast?' latest':''}" style="height:${ht}px"></div><div class="chart-bar-lbl">${i+1}</div></div>`;});h+=`</div></div>`;container.innerHTML+=h;}const mc=document.getElementById('mob-chart');mc.innerHTML='';const sc=document.getElementById('str-chart');sc.innerHTML='';if(ms.length){chart(mc,'Knee-to-wall left (cm)',ms.map(m=>m.ktwL),'cm');chart(mc,'Knee-to-wall right (cm)',ms.map(m=>m.ktwR),'cm');chart(mc,'Toe touch from floor (cm)',ms.map(m=>m.tt),'cm');chart(mc,'Hip 90/90 left (1–5)',ms.map(m=>m.hip90L),'');chart(sc,'Back squat (kg)',ms.map(m=>m.squat),'kg');chart(sc,'Pull-ups',ms.map(m=>m.pullups),'');chart(sc,'Broad jump (cm)',ms.map(m=>m.broadJump),'cm');chart(sc,'Single-leg squat left',ms.map(m=>m.slsqL),'');}else{mc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';sc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';}const hist=document.getElementById('history');hist.innerHTML='';if(!ms.length){hist.innerHTML='<div style="font-size:13px;color:var(--text2)">No entries yet.</div>';return;}[...ms].reverse().forEach(m=>{const d=new Date(m.date);const c=document.createElement('div');c.className='history-card';const rating=m.rating?`Rating: ${m.rating}/10 · `:'';c.innerHTML=`<div class="history-date">${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div><div style="font-size:12px;color:var(--text2);line-height:1.8">${rating}${m.ktwL?`KTW L: ${m.ktwL}cm · `:''}${m.ktwR?`KTW R: ${m.ktwR}cm · `:''}${m.tt?`Toe: ${m.tt}cm · `:''}${m.squat?`Squat: ${m.squat}kg · `:''}${m.pullups?`Pull-ups: ${m.pullups} · `:''}${m.broadJump?`Jump: ${m.broadJump}cm`:''}`+(m.notes?`<br><em style="color:var(--text3)">${m.notes}</em>`:'')+`</div>`;hist.appendChild(c);});}
+ 
+// ── PROGRESS ─────────────────────────────────────────────────────────────────
+function renderProg(){
+  const ms=S.metrics;const l=ms[ms.length-1];
+  document.getElementById('prog-stats').innerHTML=ms.length===0?`<div style="font-size:13px;color:var(--text2);grid-column:1/-1">No check-ins yet. Start with your weekly check-in.</div>`:
+    `<div class="stat-card"><div class="stat-label">Check-ins</div><div class="stat-val">${ms.length}</div></div>
+     <div class="stat-card"><div class="stat-label">Pull-ups</div><div class="stat-val">${l.pullups||'—'}</div></div>
+     <div class="stat-card"><div class="stat-label">Squat</div><div class="stat-val">${l.squat?l.squat+'kg':'—'}</div></div>
+     <div class="stat-card"><div class="stat-label">KTW left</div><div class="stat-val">${l.ktwL?l.ktwL+'cm':'—'}</div></div>`;
+ 
+  function chart(container,label,data,unit){
+    const vals=data.filter(v=>v!=null&&!isNaN(v));if(!vals.length){container.innerHTML+=`<div style="font-size:12px;color:var(--text3);margin-bottom:10px">${label}: no data yet</div>`;return;}
+    const max=Math.max(...vals),min=Math.min(...vals),range=max-min||1;
+    let h=`<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">${label}</div><div class="chart-bars">`;
+    data.forEach((v,i)=>{const ht=v!=null?Math.round(((v-min)/range)*60+16):4;h+=`<div class="chart-col"><div class="chart-bar-val">${v!=null?v+unit:''}</div><div class="chart-bar-fill${i===data.length-1?' latest':''}" style="height:${ht}px"></div><div class="chart-bar-lbl">${i+1}</div></div>`;});
+    h+=`</div></div>`;container.innerHTML+=h;
+  }
+  const mc=document.getElementById('mob-chart');mc.innerHTML='';
+  const sc=document.getElementById('str-chart');sc.innerHTML='';
+  if(ms.length){
+    chart(mc,'Knee-to-wall left (cm)',ms.map(m=>m.ktwL),'cm');
+    chart(mc,'Knee-to-wall right (cm)',ms.map(m=>m.ktwR),'cm');
+    chart(mc,'Toe touch (cm from floor)',ms.map(m=>m.tt),'cm');
+    chart(mc,'Hip 90/90 left (1–5)',ms.map(m=>m.hip90L),'');
+    chart(sc,'Back squat (kg)',ms.map(m=>m.squat),'kg');
+    chart(sc,'Pull-ups',ms.map(m=>m.pullups),'');
+    chart(sc,'Broad jump (cm)',ms.map(m=>m.broadJump),'cm');
+    chart(sc,'Single-leg squat left',ms.map(m=>m.slsqL),'');
+  }else{mc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';sc.innerHTML='<div style="font-size:12px;color:var(--text3)">No data yet</div>';}
+ 
+  // Session history
+  const sh=document.getElementById('sess-history');sh.innerHTML='';
+  if(!S.sessLog.length){sh.innerHTML='<div style="font-size:13px;color:var(--text2)">No sessions yet.</div>';}
+  else{[...S.sessLog].reverse().slice(0,10).forEach(s=>{
+    const d=new Date(s.date);const c=document.createElement('div');c.className='history-card';
+    c.innerHTML=`<div class="history-date">${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div><div style="font-size:13px;font-weight:500;color:var(--text)">${s.session}</div><div style="font-size:12px;color:var(--text2);margin-top:2px">${s.done}/${s.total} exercises completed</div>`;
+    sh.appendChild(c);
+  });}
+ 
+  const hist=document.getElementById('history');hist.innerHTML='';
+  if(!ms.length){hist.innerHTML='<div style="font-size:13px;color:var(--text2)">No entries yet.</div>';return;}
+  [...ms].reverse().forEach(m=>{
+    const d=new Date(m.date);const c=document.createElement('div');c.className='history-card';
+    c.innerHTML=`<div class="history-date">${d.toLocaleDateString()}</div><div style="font-size:12px;color:var(--text2);line-height:1.8">${m.rating?`Rating: ${m.rating}/10 · `:''}${m.ktwL?`KTW L: ${m.ktwL}cm · `:''}${m.ktwR?`KTW R: ${m.ktwR}cm · `:''}${m.tt?`Toe: ${m.tt}cm · `:''}${m.squat?`Squat: ${m.squat}kg · `:''}${m.pullups?`Pull-ups: ${m.pullups} · `:''}${m.broadJump?`Jump: ${m.broadJump}cm`:''}${m.notes?`<br><em style="color:var(--text3)">${m.notes}</em>`:''}</div>`;
+    hist.appendChild(c);
+  });
+}
+ 
 load();
 </script>
 </body>
